@@ -2,7 +2,7 @@
   issa's blog: 9-footer-thank-you.html
   ---------------------------------------------------------------------
   WHERE THIS LIVES IN BLOGGER:  Layout > footer-1 > untitled HTML/JavaScript gadget
-  WHAT IT DOES:  Centered pink glitter thank-you strip and a thank-you line at the bottom of every page. Easter egg: clicking the glitter 4 times pops up a sparkly i love you heart.
+  WHAT IT DOES:  Also holds site-wide style for the header (polka-dot frame, mint top fading into stripes) and the centered Translate box. Centered pink glitter thank-you strip and a thank-you line at the bottom of every page. Easter egg: clicking the glitter 4 times pops up a sparkly i love you heart.
   HOW TO EDIT:  Swap the glitter link in url(...) for your own gif.
   HOW THIS FILE IS BUILT (top to bottom):
     • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
@@ -15,6 +15,17 @@
      (or replace the .ft-glitter div with <img src="YOUR-GIF-LINK" style="display:block;margin:0 auto">). -->
 <!-- ---------- LOOK: styling for this widget/page ---------- -->
 <style>
+/* ===== HEADER: compact polka-dot frame + mint top that fades into the stripes ===== */
+.body-fauxcolumn-outer .cap-top{height:620px!important;background:linear-gradient(#bfeae4 0,#bfeae4 170px,rgba(191,234,228,.85) 300px,rgba(191,234,228,0) 620px)!important}
+.header-outer{background:transparent!important;padding:16px 0 10px!important}
+#Header1{max-width:520px;margin:0 auto!important;padding:13px!important;border-radius:30px!important;background:#f6a9c6 radial-gradient(circle,#fff 3.6px,transparent 4.2px) 4px 4px/19px 19px!important;box-shadow:0 4px 0 #e087ab,0 6px 14px rgba(214,51,127,.18)}
+#Header1 #header-inner{padding:12px 18px 14px!important;border-radius:20px!important;background:#c4ece6 radial-gradient(circle at 50% 50%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 70%)!important;border:3px dashed #fff;box-shadow:inset 0 0 0 5px #a6ddd5,inset 0 0 22px rgba(255,255,255,.7);text-align:center}
+#Header1 h1.title,.header-inner #Header1 h1.title{font-size:46px!important;line-height:1.05!important;margin:0!important;color:#d6337f!important;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,3px 4px 0 #f6a9c6}
+#Header1 .description{margin:2px 0 0!important;font-size:21px!important;color:#6b3b4b!important}
+#Header1 .descriptionwrapper{margin:0!important}
+.content-outer,.content-inner{background-image:linear-gradient(#bfeae4 0,#bfeae4 130px,rgba(191,234,228,0) 430px)!important}
+.content-inner .content-inner,.main-inner .content-inner{background-image:none!important}
+
 /* center the Translate box under the footer */
 .footer-inner table.columns-2 td.first.columns-cell{display:none}
 .footer-inner table.columns-2,.footer-inner table.columns-2 tbody,.footer-inner table.columns-2 tr,.footer-inner table.columns-2 td.columns-cell{display:block;width:100%!important;text-align:center}
