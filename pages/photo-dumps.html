@@ -1,0 +1,74 @@
+<!-- =====================================================================
+  issa's blog: photo-dumps.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > photo dumps (HTML view)
+  WHAT IT DOES:  A full-width wall of polaroids (no sidebars on this page). Click a photo to see it big. The first dump is placeholder 2000s New York photos from Wikimedia Commons, credited under the dump.
+  HOW TO EDIT:  Add photo links to DUMPS. Copy a whole {title..., photos:[...]} line for a new dump.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's PHOTO DUMPS =====
+ Add photos to DUMPS. Each dump has a title and a list of photos. A photo can be just a link in quotes ("https://...")
+ or {src: "link", cap: "caption"}. Newest dump at the top.
+ The first dump below is PLACEHOLDER 2000s-new-york mood photos from Wikimedia Commons (free to use with credit;
+ the credit links show under the dump). Swap them for your own anytime. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var DUMPS = [
+  {title: "upper east side mood board", date: "xoxo", photos: [
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Plaza_Hotel_%28New_York_City%29-20090519-RM-122823.jpg/960px-Plaza_Hotel_%28New_York_City%29-20090519-RM-122823.jpg", cap: "the plaza, obviously", credit: "https://commons.wikimedia.org/wiki/File%3APlaza_Hotel_(New_York_City)-20090519-RM-122823.jpg"},
+    {src: "https://upload.wikimedia.org/wikipedia/commons/5/58/Carnegie_Hill_townhouses_2003.jpg", cap: "upper east side townhouses, 2003", credit: "https://commons.wikimedia.org/wiki/File%3ACarnegie_Hill_townhouses_2003.jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Bergdorf_Goodman_%281%29.jpg/960px-Bergdorf_Goodman_%281%29.jpg", cap: "bergdorf window shopping", credit: "https://commons.wikimedia.org/wiki/File%3ABergdorf_Goodman_(1).jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg/960px-Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg", cap: "bethesda terrace", credit: "https://commons.wikimedia.org/wiki/File%3ABethesda_Terrace_Central_Park_Manhattan_NYC.jpg"},
+    {src: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Tiffany-fifth-ave-2007.jpg", cap: "tiffany's, 2007", credit: "https://commons.wikimedia.org/wiki/File%3ATiffany-fifth-ave-2007.jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Grand_Central_Station_Main_Concourse_Jan_2006.jpg/960px-Grand_Central_Station_Main_Concourse_Jan_2006.jpg", cap: "grand central, 2006", credit: "https://commons.wikimedia.org/wiki/File%3AGrand_Central_Station_Main_Concourse_Jan_2006.jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/2024-11-19-Bow_Bridge_%28Central_Park%29-0644.jpg/960px-2024-11-19-Bow_Bridge_%28Central_Park%29-0644.jpg", cap: "bow bridge", credit: "https://commons.wikimedia.org/wiki/File%3A2024-11-19-Bow_Bridge_(Central_Park)-0644.jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Fifth_Avenue_and_Saint_Thomas_Church%2C_New_York_City%2C_1981.jpg/960px-Fifth_Avenue_and_Saint_Thomas_Church%2C_New_York_City%2C_1981.jpg", cap: "cabs on fifth avenue", credit: "https://commons.wikimedia.org/wiki/File%3AFifth_Avenue_and_Saint_Thomas_Church%2C_New_York_City%2C_1981.jpg"},
+    {src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Brooklyn_Bridge_at_Night.jpg/960px-Brooklyn_Bridge_at_Night.jpg", cap: "brooklyn at night", credit: "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Bridge_at_Night.jpg"},
+  ]},
+  {title: "photo dump #1", date: "", photos: ["", "", "", "", "", ""]},
+];
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.pd{font-family:'Sunshiney',cursive}
+.pd-dump{margin-bottom:30px}
+.pd-h{display:inline-block;font:700 22px 'Unkempt',cursive;color:#fff;background:#111;border-radius:12px;padding:4px 14px;box-shadow:4px 4px 0 #FF4FA3;margin-bottom:14px}
+.pd-h small{color:#5FE0D3;font-size:14px;margin-left:8px}
+.pd-wall{columns:3 180px;column-gap:16px}
+.pd-pol{break-inside:avoid;background:#fff;padding:9px 9px 26px;margin:0 0 18px;box-shadow:3px 3px 0 #111;border:1px solid #ddd;transform:rotate(-2deg)}
+.pd-pol:nth-child(3n+2){transform:rotate(1.5deg)}.pd-pol:nth-child(3n+3){transform:rotate(-.5deg)}
+.pd-pol:hover{transform:rotate(0) scale(1.03);z-index:2;position:relative}
+.pd-pol img{width:100%;display:block;padding:0!important;background:none!important;box-shadow:none!important;cursor:zoom-in}
+.pd-empty{aspect-ratio:4/5;background:repeating-linear-gradient(115deg,#FFE3F1 0 10px,#fff 10px 20px);display:flex;align-items:center;justify-content:center;color:#FF4FA3}
+.pd-pol:nth-child(4n+2) .pd-empty{background:repeating-linear-gradient(115deg,#D3F6F2 0 10px,#fff 10px 20px);color:#22C3B5}
+.pd-pol:nth-child(4n+3) .pd-empty{background:repeating-linear-gradient(115deg,#FFE6CC 0 10px,#fff 10px 20px);color:#FF7A00}
+.pd-pol:nth-child(4n+4) .pd-empty{background:repeating-linear-gradient(115deg,#ECDFFB 0 10px,#fff 10px 20px);color:#9B5DE5}
+#pdBig{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out}
+#pdBig img{max-width:90vw;max-height:90vh;border:10px solid #fff;padding:0!important}
+/* pd-full: this page only, hide both sidebars and use the full width */
+.column-left-outer,.column-right-outer,.sidebar{display:none!important}
+.main-inner .columns{padding-left:0!important;padding-right:0!important}
+.main-inner .column-center-inner{padding:0 15px!important}
+.pd-wall{columns:4 200px}
+.pd-cap{font:17px 'Unkempt',cursive;color:#D6337F;text-align:center;margin-top:8px}
+.pd-pol{padding-bottom:12px}
+.pd-credit{font-size:12px;color:#8a6a7a;margin-top:-10px}
+.pd-credit a{color:#8a6a7a}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="pd" id="pdAll"></div>
+<div id="pdBig" onclick="this.style.display='none'"><img id="pdBigImg" alt=""></div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+document.getElementById('pdAll').innerHTML=DUMPS.map(function(d){
+ var cr=[];
+ return '<div class="pd-dump"><div class="pd-h">&#9829; '+d.title+(d.date?'<small>'+d.date+'</small>':'')+'</div><div class="pd-wall">'+
+  d.photos.map(function(p){ if(typeof p==='string'){p={src:p};} if(p.credit){cr.push('<a href="'+p.credit+'" target="_blank">'+(cr.length+1)+'</a>');}
+   return '<div class="pd-pol">'+(p.src?'<img src="'+p.src+'" alt="" onclick="document.getElementById(\'pdBigImg\').src=this.src;document.getElementById(\'pdBig\').style.display=\'flex\'">':'<div class="pd-empty">&#9825; photo</div>')+(p.cap?'<div class="pd-cap">'+p.cap+'</div>':'')+'</div>';}).join('')+'</div>'+
+  (cr.length?'<div class="pd-credit">photo credits (Wikimedia Commons): '+cr.join(' ')+'</div>':'')+'</div>';}).join('');
+</script>

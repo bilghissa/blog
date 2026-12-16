@@ -1,0 +1,56 @@
+<!-- =====================================================================
+  issa's blog: 8-right-sticky-note-goals.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > right sidebar > "december goals ♡" (id HTML9)
+  WHAT IT DOES:  A yellow sticky note. Clicking it rips the note off and shows the next goal.
+  HOW TO EDIT:  Edit the GOALS list at the top, one goal per line in quotes.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- STICKY NOTE GOALS: a pad of sticky notes. Click the note to rip it off and show the next goal.
+  To change your goals, edit GOALS below (one goal in quotes per line). -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var GOALS = [
+  "pack (and actually unpack) my suitcase",
+  "write my first post from abroad",
+  "find the best halal food spot near campus"
+];
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.sn-wrap{position:relative;height:200px;margin:6px 4px 10px;cursor:pointer;user-select:none}
+.sn{position:absolute;inset:0;background:#FFE76E;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.18);
+ padding:34px 16px 14px;box-sizing:border-box;font:20px/1.35 'Sunshiney',cursive;color:#4a2a3a;text-align:center;
+ background-image:repeating-linear-gradient(#FFE76E 0 27px,#F3D24E 27px 28px);background-position:0 30px}
+.sn:before{content:'';position:absolute;top:0;left:0;right:0;height:24px;background:#FFD93D;border-bottom:2px dashed #E9BE22}
+.sn .num{position:absolute;top:3px;left:0;right:0;font:700 13px 'Unkempt',cursive;color:#B8860B}
+.sn.under{transform:rotate(-1.5deg);background-color:#FFE15A}
+.sn.top{transform:rotate(1deg);z-index:2}
+.sn.rip{animation:snRip .7s ease-in forwards;transform-origin:15% 0}
+@keyframes snRip{0%{transform:rotate(1deg)}30%{transform:rotate(-8deg) translateY(4px)}100%{transform:rotate(-35deg) translate(-40px,260px);opacity:0}}
+.sn-hint{text-align:center;font-size:12px;color:#D6337F;margin-top:2px}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="sn-wrap" id="snWrap" title="click to rip off this note"></div>
+<div class="sn-hint">&#9825; click the note to rip it off &#9825;</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+  var w=document.getElementById('snWrap'), i=0, busy=false;
+  function note(k,cls){var d=document.createElement('div');d.className='sn '+cls;
+    d.innerHTML='<div class="num">goal '+(k+1)+' of '+GOALS.length+'</div>';
+    var t=document.createElement('div');t.textContent=GOALS[k];d.appendChild(t);return d;}
+  function draw(){w.innerHTML='';w.appendChild(note((i+1)%GOALS.length,'under'));w.appendChild(note(i,'top'));}
+  w.addEventListener('click',function(){
+    if(busy||GOALS.length<2)return; busy=true;
+    var top=w.querySelector('.sn.top'); top.classList.add('rip');
+    setTimeout(function(){i=(i+1)%GOALS.length;draw();busy=false;},700);
+  });
+  draw();
+})();
+</script>

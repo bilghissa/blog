@@ -1,0 +1,122 @@
+<!-- =====================================================================
+  issa's blog: shop.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > shop (HTML view)
+  WHAT IT DOES:  Your shop: a featured slideshow, your closet (filled with things you recently ordered), wishlist, and ratings.
+  HOW TO EDIT:  Fill in the FEATURED, CLOSET, WISHLIST and SPECIAL lists. Set stars 1-5 to rate an item.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's SHOP page =====
+ Edit the lists below. For each item: name, a picture link in img (leave "" for an empty spot),
+ a shop link in link (optional), stars from 0 to 5, and a short note. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var FEATURED = [
+  {img: "", title: "this month's favorite", note: "the one thing i can't stop using"},
+  {img: "", title: "packed for abroad", note: "travel essentials that made the cut"},
+  {img: "", title: "on my wishlist", note: "saving up for this one"}
+];
+var CLOSET = [   // things i have (from my recent orders, Dec 2026). stars: 0 = not rated yet, change to 1-5
+  {name: "the connor long coat (dark burgundy)", img: "", link: "https://www.aritzia.com/us/en/product/the-connor-long-coat/128329009.html", stars: 0, note: "aritzia"},
+  {name: "super low-rise ultra wide leg jean", img: "", link: "https://www.aeropostale.com/search?q=super+low-rise+ultra+wide+leg+jean", stars: 0, note: "aeropostale"},
+  {name: "low-rise super baggy jean", img: "", link: "https://www.aeropostale.com/search?q=low-rise+super+baggy+jean", stars: 0, note: "aeropostale"},
+  {name: "devotion eau de parfum", img: "", link: "https://www.fragrancenet.com/perfume/dolce-and-gabbana/dolce-and-gabbana-devotion/eau-de-parfum", stars: 0, note: "dolce &amp; gabbana"},
+  {name: "easy bake pressed powder (cinnamon bun)", img: "", link: "https://hudabeauty.com/us/en_US/search?q=easy+bake+pressed+powder", stars: 0, note: "huda beauty"},
+  {name: "mini puffs powder puff trio", img: "", link: "https://hudabeauty.com/us/en_US/search?q=mini+puffs", stars: 0, note: "huda beauty"},
+  {name: "double wear foundation", img: "", link: "https://www.ulta.com/search?search=estee+lauder+double+wear+foundation", stars: 0, note: "est&eacute;e lauder"},
+  {name: "lash sensational sky high tubing mascara", img: "", link: "https://www.ulta.com/search?search=lash+sensational+sky+high+tubing+mascara", stars: 0, note: "maybelline"},
+  {name: "detoxifeye depuffing eye serum", img: "", link: "https://www.ulta.com/search?search=pixi+detoxifeye", stars: 0, note: "pixi"}
+];
+var WISHLIST = [ // things i want
+  {name: "wishlist item", img: "", link: "", note: "why i want it"},
+  {name: "wishlist item", img: "", link: "", note: "why i want it"},
+  {name: "wishlist item", img: "", link: "", note: "why i want it"}
+];
+/* LOOKBOOK: outfits i want to copy. Paste Pinterest pin links (open a pin, copy its link,
+   it looks like https://www.pinterest.com/pin/123456789/). They cycle every few seconds. */
+var LOOKBOOK = [
+  ""
+];
+var SPECIAL = {name: "special item", img: "", link: "", note: "my pick of the week"};
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.sh{font-family:'Sunshiney',cursive;color:#4a2a3a}
+.sh-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sh-panel{background:#fff;border:3px solid #ff9cc8;border-radius:16px;overflow:hidden;flex:1 1 260px}
+.sh-head{font:700 20px 'Unkempt',cursive;color:#fff;background:linear-gradient(#ff9cc8,#ff4fa3);padding:5px 12px;text-align:center}
+.sh-body{padding:10px}
+.sh-feat{position:relative;height:210px;border-radius:12px;background:linear-gradient(135deg,#ffe3f1,#ffb6d5);display:flex;align-items:center;gap:14px;padding:12px;box-sizing:border-box}
+.sh-feat .pic{flex:0 0 170px;height:170px;border-radius:10px;background:#fff center/cover;display:flex;align-items:center;justify-content:center;color:#ff6baf;border:3px solid #fff}
+.sh-feat .t{font:700 26px 'Unkempt',cursive;color:#d6337f}
+.sh-dots{position:absolute;right:12px;bottom:10px;display:flex;gap:5px}
+.sh-dots span{width:22px;height:22px;border-radius:50%;background:#fff;color:#d6337f;font:12px/22px 'Unkempt',cursive;text-align:center;cursor:pointer;border:2px solid #ff9cc8}
+.sh-dots span.on{background:#ffd200;color:#fff}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sh-item{background:#fff5fa;border:2px dotted #ff6baf;border-radius:12px;padding:8px;text-align:center;font-size:14px}
+.sh-item .pic{height:110px;border-radius:8px;background:#fff center/cover;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#ff9cc8;border:3px solid #fff;box-shadow:0 0 0 2px #ffb6d5}
+.sh-item b{display:block;font-family:'Unkempt',cursive;color:#d6337f}
+.sh-stars{color:#ffb300;letter-spacing:1px}
+.sh-stars i{color:#e8d3dd;font-style:normal}
+.sh-table{width:100%;border-collapse:collapse;font-size:15px}
+.sh-table th{font-family:'Unkempt',cursive;color:#d6337f;text-align:left;border-bottom:2px solid #ffb6d5;padding:4px}
+.sh-table td{padding:4px;border-bottom:1px dashed #ffd6ea}
+.sh-table tr:nth-child(even) td{background:#fff5fa}
+.sh a{color:#d6337f}
+.lb{position:relative;text-align:center}
+.lb-stage{min-height:420px;display:flex;align-items:center;justify-content:center;background:radial-gradient(#FF9CC8 2px,transparent 2.5px) 0 0/14px 14px,#FFF0F7;border-radius:12px;padding:12px}
+.lb-slide{display:none}.lb-slide.on{display:block;animation:lbIn .6s ease}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lb-empty{color:#ff6baf;font-size:18px}
+.lb-arw{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:2px solid #ff6baf;background:#fff;color:#ff4fa3;font-size:16px;cursor:pointer;z-index:2}
+.lb-arw.l{left:6px}.lb-arw.r{right:6px}
+.lb-dots{margin-top:8px}.lb-dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffd1e3;margin:0 3px;cursor:pointer}.lb-dots span.on{background:#ff4fa3}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="sh">
+ <div class="sh-row">
+  <div class="sh-panel" style="flex:3 1 420px"><div class="sh-head">&#9829; featured &#9829;</div><div class="sh-body"><div class="sh-feat" id="shFeat"></div></div></div>
+  <div class="sh-panel" style="flex:1 1 200px"><div class="sh-head">special item</div><div class="sh-body" id="shSpecial"></div></div>
+ </div>
+ <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9829; my closet (things i have)</div><div class="sh-body"><div class="sh-grid" id="shCloset"></div></div></div></div>
+ <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9825; wishlist</div><div class="sh-body"><div class="sh-grid" id="shWish"></div></div></div></div>
+ <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9733; my ratings</div><div class="sh-body"><table class="sh-table" id="shRate"></table></div></div></div>
+ <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9825; lookbook (outfit inspo)</div><div class="sh-body">
+  <div class="lb"><button class="lb-arw l" type="button" id="lbPrev">&#9664;</button><div class="lb-stage" id="lbStage"></div><button class="lb-arw r" type="button" id="lbNext">&#9654;</button><div class="lb-dots" id="lbDots"></div></div>
+ </div></div></div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ function pic(src,txt){return '<div class="pic"'+(src?' style="background-image:url(\''+src+'\')"':'')+'>'+(src?'':txt)+'</div>';}
+ function stars(n){var s='';for(var k=1;k<=5;k++)s+=k<=n?'&#9733;':'<i>&#9733;</i>';return '<span class="sh-stars">'+s+'</span>';}
+ function nm(x){return x.link?'<a href="'+x.link+'" target="_blank">'+x.name+'</a>':x.name;}
+ var f=document.getElementById('shFeat'), cur=0;
+ function feat(n){cur=(n+FEATURED.length)%FEATURED.length;var x=FEATURED[cur];
+  f.innerHTML=pic(x.img,'&#9825; picture')+'<div><div class="t">'+x.title+'</div><div>'+x.note+'</div></div><div class="sh-dots">'+FEATURED.map(function(_,k){return '<span class="'+(k==cur?'on':'')+'" data-k="'+k+'">'+(k+1)+'</span>';}).join('')+'</div>';
+  f.querySelectorAll('.sh-dots span').forEach(function(d){d.onclick=function(){feat(+d.getAttribute('data-k'))}});}
+ feat(0); setInterval(function(){feat(cur+1)},5000);
+ document.getElementById('shSpecial').innerHTML='<div class="sh-item">'+pic(SPECIAL.img,'&#9825; picture')+'<b>'+nm(SPECIAL)+'</b>'+SPECIAL.note+'</div>';
+ document.getElementById('shCloset').innerHTML=CLOSET.map(function(x){return '<div class="sh-item">'+pic(x.img,'&#9825; picture')+'<b>'+nm(x)+'</b>'+stars(x.stars)+'<br>'+x.note+'</div>';}).join('');
+ document.getElementById('shWish').innerHTML=WISHLIST.map(function(x){return '<div class="sh-item">'+pic(x.img,'&#9825; picture')+'<b>&#9825; '+nm(x)+'</b>'+x.note+'</div>';}).join('');
+ document.getElementById('shRate').innerHTML='<tr><th>item</th><th>rating</th><th>my thoughts</th></tr>'+CLOSET.map(function(x){return '<tr><td>'+nm(x)+'</td><td>'+stars(x.stars)+'</td><td>'+x.note+'</td></tr>';}).join('');
+})();
+(function(){
+ var L=LOOKBOOK.filter(function(u){return /pinterest\.[a-z.]+\/pin\//.test(u);}), st=document.getElementById('lbStage'), dt=document.getElementById('lbDots'), cur=0, tm;
+ if(!L.length){st.innerHTML='<div class="lb-empty">&#9825; paste your outfit pin links in LOOKBOOK and they show up here &#9825;</div>';document.getElementById('lbPrev').style.display=document.getElementById('lbNext').style.display='none';return;}
+ st.innerHTML=L.map(function(u,k){return '<div class="lb-slide'+(k?'':' on')+'"><a data-pin-do="embedPin" data-pin-width="medium" href="'+u+'"></a></div>';}).join('');
+ dt.innerHTML=L.map(function(_,k){return '<span data-k="'+k+'"'+(k?'':' class="on"')+'></span>';}).join('');
+ function go(n){cur=(n+L.length)%L.length;[].forEach.call(st.children,function(c,k){c.classList.toggle('on',k===cur)});[].forEach.call(dt.children,function(c,k){c.classList.toggle('on',k===cur)});}
+ function auto(){clearInterval(tm);tm=setInterval(function(){go(cur+1)},4500);}
+ document.getElementById('lbPrev').onclick=function(){go(cur-1);auto();};
+ document.getElementById('lbNext').onclick=function(){go(cur+1);auto();};
+ dt.onclick=function(e){var d=e.target.closest('span');if(d){go(+d.getAttribute('data-k'));auto();}};
+ st.onmouseenter=function(){clearInterval(tm)}; st.onmouseleave=auto; auto();
+ var sc=document.createElement('script');sc.async=true;sc.src='https://assets.pinterest.com/js/pinit.js';document.body.appendChild(sc);
+})();
+</script>

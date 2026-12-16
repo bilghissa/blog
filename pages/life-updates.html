@@ -1,0 +1,52 @@
+<!-- =====================================================================
+  issa's blog: life-updates.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > life updates (HTML view)
+  WHAT IT DOES:  Your monthly YouTube videos, each shown on a retro TV.
+  HOW TO EDIT:  Add a line to VIDEOS for each new video.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's LIFE UPDATES (monthly YouTube videos) =====
+ To add a video: copy one line in VIDEOS. For id, use the letters after "v=" in the YouTube link
+ (for https://www.youtube.com/watch?v=abc123XYZ the id is abc123XYZ). Newest goes at the top. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var VIDEOS = [
+  {id: "TE4EEwQAfxo", month: "december", title: "ipod shuffle", note: "press play right on the tv screen &#9825;"},
+];
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.yt{font-family:'Sunshiney',cursive;color:#222}
+.yt-intro{text-align:center;font:22px 'Unkempt',cursive;color:#9B5DE5;margin-bottom:12px}
+.yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.yt-tv{background:linear-gradient(#FF8CC0,#FF4FA3);border-radius:28px;padding:16px 16px 12px;border:4px solid #111;box-shadow:6px 6px 0 #22C3B5;position:relative}
+.yt-tv:nth-child(3n+2){background:linear-gradient(#5FE0D3,#22C3B5);box-shadow:6px 6px 0 #FF7A00}
+.yt-tv:nth-child(3n+3){background:linear-gradient(#B98AF0,#9B5DE5);box-shadow:6px 6px 0 #FF4FA3}
+.yt-tv:before,.yt-tv:after{content:'';position:absolute;top:-22px;width:4px;height:26px;background:#111;border-radius:2px}
+.yt-tv:before{left:40%;transform:rotate(-25deg)}.yt-tv:after{left:56%;transform:rotate(25deg)}
+.yt-screen{background:#111;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#5FE0D3;font:18px 'Unkempt',cursive;border:4px solid #333}
+.yt-screen iframe{width:100%;height:100%;border:0}
+.yt-knobs{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#fff}
+.yt-knobs b{font:18px 'Unkempt',cursive;text-shadow:1px 1px 0 #111}
+.yt-knobs i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #111;display:inline-block;margin-left:6px}
+.yt-note{background:#fff;border-radius:10px;padding:6px 10px;margin-top:8px;font-size:15px}
+.yt-month{font:14px 'Unkempt',cursive;background:#111;color:#FFD400;border-radius:8px;padding:1px 8px}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="yt">
+ <div class="yt-intro">&#9829; a new video every month &#9829;</div>
+ <div class="yt-grid" id="ytGrid"></div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+document.getElementById('ytGrid').innerHTML=VIDEOS.map(function(v){
+ return '<div class="yt-tv"><div class="yt-screen">'+(v.id?'<iframe src="https://www.youtube.com/embed/'+v.id+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>':'&#9654; video coming soon')+'</div>'+
+ '<div class="yt-knobs"><b>'+v.title+'</b><span><span class="yt-month">'+v.month+'</span><i></i><i></i></span></div>'+
+ (v.note?'<div class="yt-note">'+v.note+'</div>':'')+'</div>';}).join('');
+</script>

@@ -1,0 +1,100 @@
+<!-- =====================================================================
+  issa's blog: 6-right-sparkles-and-counter-style.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > right sidebar > untitled "HTML/JavaScript" gadget right under "visitors" (id HTML7, hidden on the blog)
+  WHAT IT DOES:  The sparkle cursor trail, plus the pink style for the "visitors" counter (that counter is Blogger's own Blog's stats gadget, all-time pageviews).
+  HOW TO EDIT:  Change sparkle colors in COLORS.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- SPARKLE CURSOR TRAIL: little sparkles follow the mouse.
+  Colors: change the list in COLORS. Turned off on phones and for people who ask their device for less motion. -->
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.spk{position:fixed;pointer-events:none;z-index:99999;font-size:14px;line-height:1;user-select:none;
+ animation:spkFall .9s ease-out forwards;text-shadow:0 0 4px #fff}
+@keyframes spkFall{0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + 26px)) scale(.3) rotate(180deg)}}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<script>
+(function(){
+  if (window.matchMedia && (matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var COLORS=['#FF4FA3','#FF9CC8','#7FE3DC','#FFD34E','#ffffff','#D6337F'];
+  var SHAPES=[0x2726,0x2727,0x2605,0x2736,0xB7].map(function(c){return String.fromCharCode(c);});
+  var last=0, live=0;
+  document.addEventListener('mousemove',function(e){
+    var t=Date.now(); if(t-last<30||live>45) return; last=t;
+    var s=document.createElement('span');
+    s.className='spk';
+    s.textContent=SHAPES[Math.floor(Math.random()*SHAPES.length)];
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    s.style.color=COLORS[Math.floor(Math.random()*COLORS.length)];
+    s.style.fontSize=(10+Math.random()*10)+'px';
+    s.style.setProperty('--dx',(Math.random()*24-12)+'px');
+    document.body.appendChild(s); live++;
+    setTimeout(function(){s.remove();live--;},950);
+  });
+})();
+</script>
+
+<!-- VISITOR COUNTER STYLE (the counter itself is the "visitors" Blog's stats gadget). This gadget box stays hidden. -->
+<style>
+#HTML7{display:none!important}
+#Stats1{order:6}
+#Stats1 .widget-content{text-align:center}
+#Stats1 .counter-wrapper{display:inline-flex!important;gap:3px;padding:6px 8px;background:#FFE6F1;border:2px solid #FF6BAF;border-radius:10px;float:none!important}
+#Stats1 .digit{background:linear-gradient(#FF9CC8,#D6337F)!important;border-radius:5px;box-shadow:0 2px 0 #B02A66}
+#Stats1 .digit strong{color:#fff!important;font-family:'Unkempt',cursive}
+#Stats1 .digit .blind-plate{background:rgba(255,255,255,.18)!important}
+#Stats1 .widget-content:after{content:'\2661 pageviews so far \2661';display:block;font-size:13px;color:#D6337F;margin-top:5px}
+</style>
+
+<!-- LAYOUT ORDER for the right sidebar + hides the old goals list (replaced by the sticky note) -->
+<style>
+#HTML1{order:1}#HTML8{order:2}#HTML6{order:3}#HTML9{order:4}#Followers1{order:5}#Stats1{order:6}#BlogSearch1{order:7}
+#TextList1{display:none!important}
+.rm-body{position:relative;overflow:hidden;transition:max-height .5s ease}
+.rm-body.rm-closed:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,230,241,0),#FFE6F1)}
+.rm-btn{display:block;margin:10px auto 4px;font:700 16px 'Unkempt',cursive;color:#fff;background:linear-gradient(#FF9CC8,#FF4FA3);
+ border:2px solid #fff;outline:2px solid #FF9CC8;border-radius:999px;padding:5px 18px;cursor:pointer}
+</style>
+<!-- READ MORE: on the home page, each post shows about half, with a "read more" button that opens the rest -->
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+  if(/\/\d{4}\/\d{2}\/[^\/]+\.html/.test(location.pathname)||/\/p\//.test(location.pathname))return;
+  function go(){
+    [].forEach.call(document.querySelectorAll('.post-body'),function(b){
+      if(b.dataset.rm)return; b.dataset.rm=1;
+      var full=b.scrollHeight; if(full<320)return;
+      var half=Math.max(200,Math.round(full/2));
+      b.classList.add('rm-body','rm-closed'); b.style.maxHeight=half+'px';
+      var btn=document.createElement('button'); btn.className='rm-btn'; btn.type='button';
+      btn.innerHTML='read more &#9825;';
+      btn.onclick=function(){
+        if(b.classList.contains('rm-closed')){b.style.maxHeight=b.scrollHeight+'px';b.classList.remove('rm-closed');btn.innerHTML='show less &#9825;';}
+        else{b.style.maxHeight=half+'px';b.classList.add('rm-closed');btn.innerHTML='read more &#9825;';b.scrollIntoView({block:'nearest'});}
+      };
+      b.parentNode.insertBefore(btn,b.nextSibling);
+    });
+  }
+  if(document.readyState==='complete')go(); else window.addEventListener('load',go);
+})();
+</script>
+<style>
+/* ===== round 8 (Dec 16): centered tabs, butter-yellow iPod, shorter sticky note, centered footer ===== */
+.tabs-inner .widget ul,#PageList1 ul{display:flex!important;flex-wrap:wrap;justify-content:center;float:none!important;text-align:center}
+.tabs-inner .widget ul li,#PageList1 ul li{float:none!important;display:inline-block}
+.ipod{background:linear-gradient(160deg,#FFF6C2,#FFE76E 60%,#F3D24E)!important;box-shadow:0 0 0 3px #B8860B,0 6px 0 #D9B23A!important}
+.ipod-wheel{background:radial-gradient(circle,#FFFBE0 0 30px,#FFF1A6 31px 100%)!important;box-shadow:inset 0 0 0 2px #E9BE22!important}
+.ipod-wheel button{color:#9A7200!important}
+.ipod-wheel .c{background:linear-gradient(#FFFDF0,#FFEC94)!important;box-shadow:0 0 0 2px #E9BE22!important}
+.sn-wrap{height:140px!important}
+.sn{padding:30px 12px 10px!important;font-size:22px!important;line-height:1.25!important;display:flex;align-items:center;justify-content:center}
+.footer-inner,.footer-outer{text-align:center}
+</style>

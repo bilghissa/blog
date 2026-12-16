@@ -1,0 +1,216 @@
+<!-- =====================================================================
+  issa's blog: media.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > media (switch the editor to HTML view)
+  WHAT IT DOES:  Media page with 4 tabs: music, movies, shows (several cards each), and books, drawn as a book that opens on its contents page; tapping a line opens the right-hand page (a book with cover, review, rating; favorite quotes; or the reading challenge).
+  HOW TO EDIT:  Edit the MEDIA lists (title, by, img, status now/done/want, hearts 0-5, note) the BOOKS lists (reading, recs, faves, to_read), QUOTES and CHALLENGE.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's MEDIA page =====
+ Four tabs: music, movies, shows, books (books is an open book, see BOOKS below). Edit the lists below to add what you're into.
+ For each one: title, by (artist / director / author), img (a picture link, or "" for an empty spot),
+ status ("now" = currently, "done" = finished, "want" = want to), hearts from 0 to 5, and a short note.
+ The FIRST item with status "now" in each list shows big at the top of its tab. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var MEDIA = {
+  music: [
+    {title: "song or album title", by: "artist", img: "", status: "now", hearts: 0, note: "on repeat this week"},
+    {title: "song or album title", by: "artist", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "song or album title", by: "artist", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "song or album title", by: "artist", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "song or album title", by: "artist", img: "", status: "want", hearts: 0, note: "need to listen"},
+    {title: "song or album title", by: "artist", img: "", status: "want", hearts: 0, note: "need to listen"},
+    {title: "song or album title", by: "artist", img: "", status: "want", hearts: 0, note: "need to listen"}
+  ],
+  movies: [
+    {title: "movie title", by: "director", img: "", status: "now", hearts: 0, note: "watching tonight"},
+    {title: "movie title", by: "director", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "movie title", by: "director", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "movie title", by: "director", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "movie title", by: "director", img: "", status: "want", hearts: 0, note: "on my watchlist"},
+    {title: "movie title", by: "director", img: "", status: "want", hearts: 0, note: "on my watchlist"},
+    {title: "movie title", by: "director", img: "", status: "want", hearts: 0, note: "on my watchlist"}
+  ],
+  shows: [
+    {title: "show title", by: "season", img: "", status: "now", hearts: 0, note: "on episode 3"},
+    {title: "show title", by: "season", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "show title", by: "season", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "show title", by: "season", img: "", status: "done", hearts: 5, note: "a short thought"},
+    {title: "show title", by: "season", img: "", status: "want", hearts: 0, note: "everyone says watch it"},
+    {title: "show title", by: "season", img: "", status: "want", hearts: 0, note: "everyone says watch it"},
+    {title: "show title", by: "season", img: "", status: "want", hearts: 0, note: "everyone says watch it"}
+  ]
+};
+/* ===== BOOKS: the open book =====
+ The book opens on its contents page. Clicking a line opens that page.
+ Book lists: READING (currently reading), RECS (books i recommend), FAVES (all-time favorites), TO_READ (want to read).
+ For each book: title, by (author), img (cover picture link), stars (0-5), review (your words).
+ Tip: a cover link can be https://covers.openlibrary.org/b/isbn/THE-ISBN-L.jpg
+ QUOTES: favorite lines (the words, and the book they're from).
+ CHALLENGE: your reading goal for the year and how many you've read. */
+var BOOKS = {
+  reading: [
+    {title: "book title", by: "author", img: "", stars: 0, review: "what i think so far"}
+  ],
+  recs: [
+    {title: "Beloved", by: "Toni Morrison", img: "https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg", stars: 5,
+     review: "&#9998; [write your review here, issa! what stayed with you, which line you can't stop thinking about, and who you'd hand this book to.]"}
+  ],
+  faves: [
+    {title: "book title", by: "author", img: "", stars: 5, review: "why it's a forever favorite"},
+    {title: "book title", by: "author", img: "", stars: 5, review: "why it's a forever favorite"}
+  ],
+  to_read: [
+    {title: "book title", by: "author", img: "", stars: 0, review: "why i want to read it"},
+    {title: "book title", by: "author", img: "", stars: 0, review: "why i want to read it"},
+    {title: "book title", by: "author", img: "", stars: 0, review: "why i want to read it"}
+  ]
+};
+var QUOTES = [
+  {text: "a line from a book that stuck with me", from: "book title"},
+  {text: "another favorite line", from: "book title"}
+];
+var CHALLENGE = {year: 2027, goal: 12, read: 1};
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.md{font-family:'Sunshiney',cursive;color:#4a2a3a;max-width:760px;margin:0 auto}
+.md-title{font:700 34px 'Unkempt',cursive;color:#d6337f;text-align:center;margin:4px 0 2px}
+.md-sub{text-align:center;font-size:16px;margin-bottom:12px}
+.md-tabs{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px;border-radius:14px;
+ background:radial-gradient(#FF9CC8 2px,transparent 2.5px) 0 0/12px 12px,#BDF3F0;margin-bottom:14px}
+.md-tab{font:700 15px 'Unkempt',cursive;border:2px solid #ff6baf;background:#fff;color:#d6337f;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.md-tab.on{background:linear-gradient(#ff9cc8,#ff4fa3);color:#fff;box-shadow:0 2px 0 #d6337f}
+.md-panel{display:none}.md-panel.on{display:block}
+.md-now{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#ffe3f1,#ffb6d5);border:3px solid #fff;outline:3px solid #ff9cc8;border-radius:16px;padding:14px;margin-bottom:16px}
+.md-now .cov{flex:0 0 150px}
+.md-now .lbl{font:700 14px 'Unkempt',cursive;color:#fff;background:#ff4fa3;display:inline-block;padding:2px 10px;border-radius:999px}
+.md-now .t{font:700 28px 'Unkempt',cursive;color:#d6337f;margin:6px 0 0}
+.md-now .b{font-size:17px}
+.md-now .n{font-size:17px;margin-top:6px}
+.cov{aspect-ratio:2/3;border-radius:10px;background:#fff center/cover;border:3px dashed #ff9cc8;display:flex;align-items:center;justify-content:center;color:#ff6baf;font-size:14px;text-align:center}
+.cov.img{border-style:solid}
+.md-panel[data-k="music"] .cov{aspect-ratio:1/1}
+.md-sec{font:700 20px 'Unkempt',cursive;color:#d6337f;margin:6px 0 8px;border-bottom:2px dotted #ff9cc8}
+.md-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:480px){.md-grid{grid-template-columns:repeat(2,1fr)}}
+.md-card{background:#fff;border:2px solid #ffc2dc;border-radius:12px;padding:8px;text-align:center}
+.md-card .t{font:700 17px 'Unkempt',cursive;color:#d6337f;margin-top:6px;line-height:1.1}
+.md-card .b{font-size:14px;opacity:.85}
+.md-card .n{font-size:14px;margin-top:4px}
+.md-h{color:#ff4fa3;font-size:16px;letter-spacing:1px}.md-h i{color:#ffd1e3;font-style:normal}
+.md-empty{text-align:center;font-size:15px;opacity:.7;margin-bottom:14px}
+.bk{position:relative;display:flex;max-width:720px;margin:6px auto 10px;perspective:1600px;filter:drop-shadow(0 8px 10px rgba(120,30,70,.25))}
+.bk:before{content:'';position:absolute;inset:-12px -12px -14px;border-radius:14px;background:linear-gradient(#e85a9b,#c23d7c);z-index:-1}
+.bk-pg{flex:1;min-height:420px;background:repeating-linear-gradient(#fffaf3 0 27px,#f3d9e4 27px 28px);padding:22px 22px 18px;box-sizing:border-box;position:relative}
+.bk-l{border-radius:8px 2px 2px 8px;box-shadow:inset -18px 0 20px -14px rgba(0,0,0,.25)}
+.bk-r{border-radius:2px 8px 8px 2px;box-shadow:inset 18px 0 20px -14px rgba(0,0,0,.25);transform-origin:left center}
+.bk-r.flip{animation:bkflip .55s ease}
+@keyframes bkflip{0%{transform:rotateY(-80deg);opacity:.3}100%{transform:rotateY(0);opacity:1}}
+.bk-h{font:700 26px 'Unkempt',cursive;color:#d6337f;text-align:center;margin:0 0 10px}
+.bk-sec{font:700 18px 'Unkempt',cursive;color:#fff;background:#ff6baf;border-radius:999px;padding:2px 12px;display:inline-block;margin:10px 0 6px}
+.bk-list{list-style:none;margin:0;padding:0}
+.bk-list li{font:17px 'Sunshiney',cursive;cursor:pointer;padding:3px 6px;border-radius:8px;display:block;line-height:1.2;margin-bottom:4px}
+.bk-list li:hover,.bk-list li.on{background:#ffe3f1;color:#d6337f}
+.bk-list li span{display:block;opacity:.6;font-size:14px}
+.bk-tabs{position:absolute;right:-34px;top:40px;display:flex;flex-direction:column;gap:8px;z-index:2}
+.bk-tab{writing-mode:vertical-rl;font:700 14px 'Unkempt',cursive;color:#fff;border:0;border-radius:0 10px 10px 0;padding:10px 6px;cursor:pointer;background:#ff9cc8}
+.bk-tab:nth-child(2){background:#5FD3C8}.bk-tab:nth-child(3){background:#B892F0}.bk-tab:nth-child(4){background:#FFB36B}.bk-tab.on{padding-right:12px}
+.bk-cov{width:150px;aspect-ratio:2/3;margin:0 auto 10px;border-radius:6px;background:#fff center/cover;border:3px solid #fff;box-shadow:3px 4px 0 #ffb6d5;display:flex;align-items:center;justify-content:center;color:#ff6baf;font-size:14px;text-align:center}
+.bk-t{font:700 24px 'Unkempt',cursive;color:#d6337f;text-align:center;line-height:1.1}
+.bk-by{text-align:center;font-size:16px;margin-bottom:6px}
+.bk-st{text-align:center;color:#ffb300;font-size:20px;letter-spacing:2px}.bk-st i{color:#ecd5df;font-style:normal}
+.bk-rv{font-size:16px;line-height:28px;margin-top:6px}
+.bk-num{position:absolute;bottom:6px;font-size:13px;opacity:.5}.bk-l .bk-num{left:16px}.bk-r .bk-num{right:16px}
+.bk.closed{max-width:380px}
+.bk.closed .bk-r,.bk.closed .bk-tabs{display:none}
+.bk.closed .bk-l{border-radius:8px;box-shadow:inset 18px 0 20px -14px rgba(0,0,0,.25)}
+.bk-hint{text-align:center;font-size:14px;opacity:.7;margin-top:8px}
+.bk-back{position:absolute;top:8px;right:12px;font:14px 'Sunshiney',cursive;background:#ffe3f1;color:#d6337f;border:0;border-radius:999px;padding:2px 10px;cursor:pointer}
+.bk-q{font:18px 'Sunshiney',cursive;line-height:28px;margin:0 0 14px;padding-left:10px;border-left:4px solid #ff9cc8}
+.bk-q span{display:block;font-size:14px;opacity:.7}
+.bk-bar{height:18px;border-radius:999px;background:#ffe3f1;border:2px solid #ff9cc8;overflow:hidden;margin:10px 0}
+.bk-bar div{height:100%;background:linear-gradient(90deg,#ff9cc8,#ff4fa3)}
+.bk-big{font:700 44px 'Unkempt',cursive;color:#d6337f;text-align:center;margin:20px 0 0}
+@media(max-width:600px){.bk{flex-direction:column}.bk-tabs{display:none}.bk-pg{min-height:0}}
+@media(max-width:560px){.md-now{flex-direction:column;text-align:center}.md-now .cov{width:150px}}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="md">
+  <div class="md-title">&#9825; my media shelf &#9825;</div>
+  <div class="md-sub">what i'm listening to, watching and reading right now</div>
+  <div class="md-tabs" id="mdTabs"></div>
+  <div id="mdPanels"></div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+  var TABS=[['music','&#9835; music'],['movies','&#127916; movies'],['shows','&#128250; shows'],['books','&#128214; books']];
+  var NOW={music:'currently listening',movies:'currently watching',shows:'currently watching',books:'currently reading'};
+  var DONE={music:'loved lately',movies:'watched',shows:'watched',books:'read'};
+  var WANT={music:'want to listen',movies:'want to watch',shows:'want to watch',books:'want to read'};
+  function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+  function hearts(n){if(!n)return '';var s='';for(var i=0;i<5;i++)s+=i<n?'&#9829;':'<i>&#9829;</i>';return '<div class="md-h">'+s+'</div>';}
+  function cov(it){return it.img?'<div class="cov img" style="background-image:url(\''+encodeURI(it.img)+'\')"></div>':'<div class="cov">&#9825;<br>cover<br>goes here</div>';}
+  function card(it){return '<div class="md-card">'+cov(it)+'<div class="t">'+esc(it.title)+'</div><div class="b">'+esc(it.by)+'</div>'+hearts(it.hearts)+'<div class="n">'+esc(it.note)+'</div></div>';}
+  var SEC={reading:'currently reading',recs:'recommendations',faves:'all-time faves',to_read:'want to read',quotes:'favorite quotes',challenge:'reading challenge'};
+  var LISTS=['reading','recs','faves','to_read'];
+  function bstars(n){var s='';for(var i=0;i<5;i++)s+=i<n?'&#9733;':'<i>&#9733;</i>';return '<div class="bk-st">'+s+'</div>';}
+  function bookHTML(){
+    var h='<div class="bk closed" id="bk"><div class="bk-pg bk-l"><div class="bk-h">&#9825; contents &#9825;</div>';
+    LISTS.forEach(function(k){h+='<div class="bk-sec">'+SEC[k]+'</div><ul class="bk-list">'+
+      ((BOOKS[k]||[]).map(function(b,i){return '<li data-s="'+k+'" data-i="'+i+'">'+esc(b.title)+' <span>'+esc(b.by)+'</span></li>';}).join('')||'<li>nothing yet</li>')+'</ul>';});
+    h+='<div class="bk-sec">extras</div><ul class="bk-list"><li data-s="quotes" data-i="0">'+SEC.quotes+'</li><li data-s="challenge" data-i="0">'+(CHALLENGE.year||'')+' '+SEC.challenge+'</li></ul>';
+    h+='<div class="bk-hint">tap a line to open that page &#9825;</div><div class="bk-num">i</div></div><div class="bk-pg bk-r" id="bkR"></div><div class="bk-tabs">'+
+      '<button class="bk-tab" data-s="recs">recs</button><button class="bk-tab" data-s="to_read">to read</button><button class="bk-tab" data-s="quotes">quotes</button><button class="bk-tab" data-s="challenge">goal</button></div></div>';
+    return h;}
+  function openBook(k,i){var r=document.getElementById('bkR'), bk=document.getElementById('bk'); if(!r)return; var h='';
+    if(k==='quotes'){h='<div class="bk-h">'+SEC.quotes+'</div>'+QUOTES.map(function(q){return '<p class="bk-q">&ldquo;'+esc(q.text)+'&rdquo;<span>from '+esc(q.from)+'</span></p>';}).join('');}
+    else if(k==='challenge'){var c=CHALLENGE,p=Math.min(100,Math.round((c.read||0)/(c.goal||1)*100));
+      h='<div class="bk-h">'+(c.year||'')+' '+SEC.challenge+'</div><div class="bk-big">'+(c.read||0)+' / '+(c.goal||0)+'</div><div style="text-align:center">books read</div><div class="bk-bar"><div style="width:'+p+'%"></div></div><div style="text-align:center">'+p+'% there &#9825;</div>';}
+    else {var b=(BOOKS[k]||[])[i]; if(!b)return;
+      h='<div class="bk-sec" style="display:block;text-align:center">'+SEC[k]+'</div>'+
+      (b.img?'<div class="bk-cov" style="background-image:url(\''+encodeURI(b.img)+'\')"></div>':'<div class="bk-cov">&#9825;<br>cover<br>goes here</div>')+
+      '<div class="bk-t">'+esc(b.title)+'</div><div class="bk-by">'+esc(b.by)+'</div>'+bstars(b.stars)+'<div class="bk-rv">'+b.review+'</div>';}
+    r.innerHTML='<button class="bk-back" type="button">close &#10005;</button>'+h+'<div class="bk-num">'+(i+1)+'</div>';
+    bk.classList.remove('closed');
+    r.classList.remove('flip'); void r.offsetWidth; r.classList.add('flip');
+    [].forEach.call(document.querySelectorAll('.bk-list li'),function(li){li.classList.toggle('on',li.getAttribute('data-s')===k&&+li.getAttribute('data-i')===i);});
+    [].forEach.call(document.querySelectorAll('.bk-tab'),function(t){t.classList.toggle('on',t.getAttribute('data-s')===k);});}
+  function closeBook(){var bk=document.getElementById('bk'); if(bk)bk.classList.add('closed');
+    [].forEach.call(document.querySelectorAll('.bk-list li'),function(li){li.classList.remove('on');});}
+  var tabs='',panels='';
+  TABS.forEach(function(t){
+    var k=t[0], L=MEDIA[k]||[], now=null;
+    if(k==='books'){tabs+='<button class="md-tab" data-k="books">'+t[1]+'</button>';panels+='<div class="md-panel" data-k="books">'+bookHTML()+'</div>';return;}
+    for(var i=0;i<L.length;i++) if(L[i].status==='now'){now=L[i];break;}
+    tabs+='<button class="md-tab" data-k="'+k+'">'+t[1]+'</button>';
+    var h='<div class="md-panel" data-k="'+k+'">';
+    if(now) h+='<div class="md-now">'+cov(now)+'<div><span class="lbl">&#9733; '+NOW[k]+'</span><div class="t">'+esc(now.title)+'</div><div class="b">'+esc(now.by)+'</div>'+hearts(now.hearts)+'<div class="n">'+esc(now.note)+'</div></div></div>';
+    [['now',NOW[k]],['done',DONE[k]],['want',WANT[k]]].forEach(function(s){
+      var items=L.filter(function(it){return it.status===s[0]&&it!==now;});
+      if(s[0]==='now'&&!items.length) return;
+      h+='<div class="md-sec">'+s[1]+'</div>';
+      h+=items.length?'<div class="md-grid">'+items.map(card).join('')+'</div>':'<div class="md-empty">nothing here yet &#9825;</div>';
+    });
+    panels+=h+'</div>';
+  });
+  document.getElementById('mdTabs').innerHTML=tabs;
+  document.getElementById('mdPanels').innerHTML=panels;
+  function show(k){
+    [].forEach.call(document.querySelectorAll('.md-tab'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k);});
+    [].forEach.call(document.querySelectorAll('.md-panel'),function(p){p.classList.toggle('on',p.getAttribute('data-k')===k);});
+  }
+  document.getElementById('mdTabs').addEventListener('click',function(e){var b=e.target.closest('.md-tab');if(b){show(b.getAttribute('data-k'));history.replaceState(null,'','#'+b.getAttribute('data-k'));}});
+  document.getElementById('mdPanels').addEventListener('click',function(e){var li=e.target.closest('.bk-list li[data-s]'),tb=e.target.closest('.bk-tab');
+    if(e.target.closest('.bk-back')){closeBook();return;}
+    if(li)openBook(li.getAttribute('data-s'),+li.getAttribute('data-i')); if(tb)openBook(tb.getAttribute('data-s'),0);});
+  var start=(location.hash||'').slice(1); show(MEDIA[start]||start==='books'?start:'music');
+})();
+</script>
