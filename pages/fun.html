@@ -1,8 +1,8 @@
 <!-- =====================================================================
   issa's blog: fun.html
   ---------------------------------------------------------------------
-  WHERE THIS LIVES IN BLOGGER:  Pages > fun (HTML view)
-  WHAT IT DOES:  Fun page: a dice that picks one of 6 games (dress-up doll, fortune cookie with 50 fortunes, retro bowling, virtual pet, tic-tac-toe, find it).
+  WHERE THIS LIVES IN BLOGGER:  Pages > fun (HTML view; hidden page, no longer in the tabs)
+  WHAT IT DOES:  Games page used by the roll for a game pop-up: a dice that picks one of 6 games (dress-up doll, fortune cookie with 50 fortunes, retro bowling, virtual pet, tic-tac-toe, find it). The last script is pop-up mode: inside the pop-up it shows only the games and rolls right away.
   HOW TO EDIT:  Add fortunes to FORTUNES; change find-it items in FIND_ITEMS.
   HOW THIS FILE IS BUILT (top to bottom):
     • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
@@ -178,7 +178,6 @@ var FIND_ITEMS = [
   <div id="fnBack" style="display:none;margin-top:12px"><button class="fn-btn" type="button" id="fnRoll">roll again</button></div>
  </div>
 </div>
-<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
 <script>
 (function(){
  var E=function(id){return document.getElementById(id)}, ch=function(c){return String.fromCodePoint(c)}, H=String.fromCharCode(9825);
@@ -325,5 +324,17 @@ var FIND_ITEMS = [
     E('fiMsg').textContent='yay! found in '+sec+'s '+H+' (found: '+found+')';setTimeout(deal,900);}
    else{E('fiMsg').textContent='nope, keep looking!';}};
   E('fiNew').onclick=deal; RESTART[6]=deal; deal();};
+})();
+</script>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+/* POP-UP MODE: when this page opens inside the "roll for a game" sidebar widget, show only the games, full size, and roll right away. */
+(function(){
+ if(window.self===window.top) return;
+ var st=document.createElement('style');
+ st.textContent='html,body{overflow:hidden!important;background:#fff8fb!important;margin:0!important}.fn{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100%!important;z-index:2147483000;max-width:none!important;margin:0!important;overflow:auto;background:#fff8fb!important;padding:10px!important;box-sizing:border-box}.fn-title,.fn-sub{display:none!important}.fn-stage{min-height:calc(100vh - 20px)!important}body>*:not(.fn){display:none!important}';
+ document.head.appendChild(st);
+ var fn=document.querySelector('.fn'); if(fn) document.body.appendChild(fn);
+ if(/roll/.test(location.hash)) setTimeout(function(){var b=document.getElementById('dieBtn'); if(b) b.click();},400);
 })();
 </script>
