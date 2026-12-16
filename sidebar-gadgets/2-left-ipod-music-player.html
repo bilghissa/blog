@@ -2,7 +2,7 @@
   issa's blog: 2-left-ipod-music-player.html
   ---------------------------------------------------------------------
   WHERE THIS LIVES IN BLOGGER:  Layout > left sidebar > iPod gadget (HTML/JavaScript gadget, id HTML2)
-  WHAT IT DOES:  A 2000s iPod drawn with CSS. Its "screen" holds your Spotify playlist player, and "hi, it's issa" sits underneath.
+  WHAT IT DOES:  A 2000s iPod drawn with CSS. Its "screen" holds your Spotify album player; the wheel buttons control it.
   HOW TO EDIT:  To change the playlist, replace the Spotify link inside src="..." of the <iframe>.
   HOW THIS FILE IS BUILT (top to bottom):
     • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
@@ -31,7 +31,6 @@
   <button type="button" class="c" id="ipodPP" title="play / pause"></button>
  </div>
 </div>
-<div class="title-script">hi, it's issa</div>
 <!-- ---------- LOOK: styling for this widget/page ---------- -->
 <style>
 .ipod{width:100%;max-width:280px;box-sizing:border-box;margin:6px auto;padding:12px 12px 16px;border-radius:30px;background:linear-gradient(160deg,#fdfdfd,#d9d9de 60%,#c4c4cc);box-shadow:0 0 0 3px #111,0 6px 0 #888;font-family:'Unkempt',cursive}
