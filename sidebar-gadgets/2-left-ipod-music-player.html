@@ -16,8 +16,8 @@
    center button = play / pause     MENU = show / hide the song list (tap a song to play it)
    |<< = restart the song           >>| = skip ahead 15 seconds
  Spotify doesn't let outside buttons skip to the next song, so skip songs by tapping them in the list.
- To change the playlist: replace the code after "spotify:playlist:" below with your playlist's code
- (it's the letters after /playlist/ in your Spotify share link). -->
+ To change the playlist: replace the code after "spotify:album:" (or use spotify:playlist:CODE for a playlist) below
+ (it's the letters after /album/ or /playlist/ in your Spotify share link). -->
 <div class="ipod" id="ipodBox">
  <div class="ipod-screen">
   <div class="ipod-bar"><span id="ipodState">&#9654; now playing</span><span>&#9632;&#9632;&#9632;</span></div>
@@ -53,7 +53,7 @@
 <!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
 <script>
 (function(){
- var PLAYLIST='spotify:playlist:1EB1EpxIe7dSVdFLTSeoUK';
+ var PLAYLIST='spotify:album:287QQ922OsJYh8aFNGdJG5';
  var ctl=null, big=false, pos=0, paused=true;
  function frame(){return document.querySelector('.ipod-screen iframe');}
  window.onSpotifyIframeApiReady=function(API){

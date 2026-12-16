@@ -27,20 +27,28 @@ var CLOSET = [   // things i have (from my recent orders, Dec 2026). stars: 0 = 
   {name: "low-rise super baggy jean", img: "", link: "https://www.aeropostale.com/search?q=low-rise+super+baggy+jean", stars: 0, note: "aeropostale"},
   {name: "devotion eau de parfum", img: "", link: "https://www.fragrancenet.com/perfume/dolce-and-gabbana/dolce-and-gabbana-devotion/eau-de-parfum", stars: 0, note: "dolce &amp; gabbana"},
   {name: "easy bake pressed powder (cinnamon bun)", img: "", link: "https://hudabeauty.com/us/en_US/search?q=easy+bake+pressed+powder", stars: 0, note: "huda beauty"},
-  {name: "mini puffs powder puff trio", img: "", link: "https://hudabeauty.com/us/en_US/search?q=mini+puffs", stars: 0, note: "huda beauty"},
-  {name: "double wear foundation", img: "", link: "https://www.ulta.com/search?search=estee+lauder+double+wear+foundation", stars: 0, note: "est&eacute;e lauder"},
-  {name: "lash sensational sky high tubing mascara", img: "", link: "https://www.ulta.com/search?search=lash+sensational+sky+high+tubing+mascara", stars: 0, note: "maybelline"},
-  {name: "detoxifeye depuffing eye serum", img: "", link: "https://www.ulta.com/search?search=pixi+detoxifeye", stars: 0, note: "pixi"}
+  {name: "mini puffs powder puff trio", img: "", link: "https://hudabeauty.com/us/en_US/search?q=mini+puffs", stars: 0, note: "huda beauty"}
 ];
 var WISHLIST = [ // things i want
   {name: "wishlist item", img: "", link: "", note: "why i want it"},
   {name: "wishlist item", img: "", link: "", note: "why i want it"},
   {name: "wishlist item", img: "", link: "", note: "why i want it"}
 ];
-/* LOOKBOOK: outfits i want to copy. Paste Pinterest pin links (open a pin, copy its link,
-   it looks like https://www.pinterest.com/pin/123456789/). They cycle every few seconds. */
+/* LOOKBOOK: outfits i want to copy. Each one = the picture link (img) and the pin link (link).
+   To add one: open the pin, right-click the picture, "copy image address" for img, and copy the pin's link for link. */
 var LOOKBOOK = [
-  ""
+  {img: "https://i.pinimg.com/736x/75/f7/4b/75f74bf60e1a2523fd2d0f0a80cf2f50.jpg", link: "https://www.pinterest.com/pin/874894665135137027/"},
+  {img: "https://i.pinimg.com/736x/fe/09/aa/fe09aa620915a6a6c12520c5d6af6140.jpg", link: "https://www.pinterest.com/pin/874894665135131644/"},
+  {img: "https://i.pinimg.com/736x/c2/ad/99/c2ad997fcbd82d6a00e9c234acccc0c5.jpg", link: "https://www.pinterest.com/pin/874894665134951318/"},
+  {img: "https://i.pinimg.com/736x/f2/45/96/f24596cf732d3b45438aa98841939cc8.jpg", link: "https://www.pinterest.com/pin/874894665134754611/"},
+  {img: "https://i.pinimg.com/736x/30/84/5f/30845f9b7938bad99d4137637c655a07.jpg", link: "https://www.pinterest.com/pin/874894665134754610/"},
+  {img: "https://i.pinimg.com/736x/d1/a8/18/d1a81893c804e974876834d67fce0f54.jpg", link: "https://www.pinterest.com/pin/874894665134754604/"},
+  {img: "https://i.pinimg.com/736x/0a/43/0d/0a430d11c2cd7c7522962c8224386fbf.jpg", link: "https://www.pinterest.com/pin/874894665134754551/"},
+  {img: "https://i.pinimg.com/736x/6f/aa/1c/6faa1ce7db99a0c8a4bff2fc5c9f1d52.jpg", link: "https://www.pinterest.com/pin/874894665134754534/"},
+  {img: "https://i.pinimg.com/736x/3e/49/34/3e4934ef1901ea1edd3f3eb7b7172ef7.jpg", link: "https://www.pinterest.com/pin/874894665134728268/"},
+  {img: "https://i.pinimg.com/736x/1f/91/92/1f91923cd2516aedb5a132a437b8ee2a.jpg", link: "https://www.pinterest.com/pin/874894665134728265/"},
+  {img: "https://i.pinimg.com/736x/84/34/58/8434582cfaabb6400521a0612e57246b.jpg", link: "https://www.pinterest.com/pin/874894665134728258/"},
+  {img: "https://i.pinimg.com/736x/a1/b3/f1/a1b3f157d0b3e6c15a813353ae388e18.jpg", link: "https://www.pinterest.com/pin/874894665134728223/"}
 ];
 var SPECIAL = {name: "special item", img: "", link: "", note: "my pick of the week"};
 </script>
@@ -85,7 +93,6 @@ var SPECIAL = {name: "special item", img: "", link: "", note: "my pick of the we
  </div>
  <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9829; my closet (things i have)</div><div class="sh-body"><div class="sh-grid" id="shCloset"></div></div></div></div>
  <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9825; wishlist</div><div class="sh-body"><div class="sh-grid" id="shWish"></div></div></div></div>
- <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9733; my ratings</div><div class="sh-body"><table class="sh-table" id="shRate"></table></div></div></div>
  <div class="sh-row"><div class="sh-panel"><div class="sh-head">&#9825; lookbook (outfit inspo)</div><div class="sh-body">
   <div class="lb"><button class="lb-arw l" type="button" id="lbPrev">&#9664;</button><div class="lb-stage" id="lbStage"></div><button class="lb-arw r" type="button" id="lbNext">&#9654;</button><div class="lb-dots" id="lbDots"></div></div>
  </div></div></div>
@@ -104,12 +111,11 @@ var SPECIAL = {name: "special item", img: "", link: "", note: "my pick of the we
  document.getElementById('shSpecial').innerHTML='<div class="sh-item">'+pic(SPECIAL.img,'&#9825; picture')+'<b>'+nm(SPECIAL)+'</b>'+SPECIAL.note+'</div>';
  document.getElementById('shCloset').innerHTML=CLOSET.map(function(x){return '<div class="sh-item">'+pic(x.img,'&#9825; picture')+'<b>'+nm(x)+'</b>'+stars(x.stars)+'<br>'+x.note+'</div>';}).join('');
  document.getElementById('shWish').innerHTML=WISHLIST.map(function(x){return '<div class="sh-item">'+pic(x.img,'&#9825; picture')+'<b>&#9825; '+nm(x)+'</b>'+x.note+'</div>';}).join('');
- document.getElementById('shRate').innerHTML='<tr><th>item</th><th>rating</th><th>my thoughts</th></tr>'+CLOSET.map(function(x){return '<tr><td>'+nm(x)+'</td><td>'+stars(x.stars)+'</td><td>'+x.note+'</td></tr>';}).join('');
 })();
 (function(){
- var L=LOOKBOOK.filter(function(u){return /pinterest\.[a-z.]+\/pin\//.test(u);}), st=document.getElementById('lbStage'), dt=document.getElementById('lbDots'), cur=0, tm;
- if(!L.length){st.innerHTML='<div class="lb-empty">&#9825; paste your outfit pin links in LOOKBOOK and they show up here &#9825;</div>';document.getElementById('lbPrev').style.display=document.getElementById('lbNext').style.display='none';return;}
- st.innerHTML=L.map(function(u,k){return '<div class="lb-slide'+(k?'':' on')+'"><a data-pin-do="embedPin" data-pin-width="medium" href="'+u+'"></a></div>';}).join('');
+ var L=LOOKBOOK.filter(function(u){return u&&u.img;}), st=document.getElementById('lbStage'), dt=document.getElementById('lbDots'), cur=0, tm;
+ if(!L.length){st.innerHTML='<div class="lb-empty">&#9825; add outfit pictures to LOOKBOOK and they show up here &#9825;</div>';document.getElementById('lbPrev').style.display=document.getElementById('lbNext').style.display='none';return;}
+ st.innerHTML=L.map(function(u,k){return '<div class="lb-slide'+(k?'':' on')+'"><a href="'+(u.link||u.img)+'" target="_blank" rel="noopener"><img src="'+u.img+'" alt="outfit inspo '+(k+1)+'" loading="lazy" referrerpolicy="no-referrer" style="display:block;margin:0 auto;max-height:420px;max-width:100%;border-radius:10px;border:3px solid #FF9CCB"></a></div>';}).join('');
  dt.innerHTML=L.map(function(_,k){return '<span data-k="'+k+'"'+(k?'':' class="on"')+'></span>';}).join('');
  function go(n){cur=(n+L.length)%L.length;[].forEach.call(st.children,function(c,k){c.classList.toggle('on',k===cur)});[].forEach.call(dt.children,function(c,k){c.classList.toggle('on',k===cur)});}
  function auto(){clearInterval(tm);tm=setInterval(function(){go(cur+1)},4500);}
@@ -117,6 +123,5 @@ var SPECIAL = {name: "special item", img: "", link: "", note: "my pick of the we
  document.getElementById('lbNext').onclick=function(){go(cur+1);auto();};
  dt.onclick=function(e){var d=e.target.closest('span');if(d){go(+d.getAttribute('data-k'));auto();}};
  st.onmouseenter=function(){clearInterval(tm)}; st.onmouseleave=auto; auto();
- var sc=document.createElement('script');sc.async=true;sc.src='https://assets.pinterest.com/js/pinit.js';document.body.appendChild(sc);
 })();
 </script>
