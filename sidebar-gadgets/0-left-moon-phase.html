@@ -2,7 +2,7 @@
   issa's blog: 0-left-moon-phase.html
   ---------------------------------------------------------------------
   WHERE THIS LIVES IN BLOGGER:  Layout > left sidebar > "moon tonight ♡" (HTML/JavaScript gadget, id HTML10, top of the left side)
-  WHAT IT DOES:  Tonight's moon phase, worked out from the date with no outside service. The pink cratered moon slowly spins (hover to pause) under a fixed shadow showing the phase. Shows the phase name, how much is lit and days until the full moon. Click the moon to see the next 7 nights.
+  WHAT IT DOES:  Tonight's moon phase, worked out from the date with no outside service. The pink cratered moon spins (one turn every 8 seconds, hover to pause) under a fixed shadow showing the phase. Shows the phase name, how much is lit and days until the full moon. Click the moon to see the next 7 nights.
   HOW TO EDIT:  Change the colors in the .mn style lines at the top.
   HOW THIS FILE IS BUILT (top to bottom):
     • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
@@ -19,10 +19,9 @@
 .mn{text-align:center;font-family:'Sunshiney',cursive;color:#4a2a3a;background:radial-gradient(circle at 50% 35%,#3b1d4a,#170b22);border:3px solid #ff9cc8;border-radius:16px;padding:14px 8px 10px;position:relative;overflow:hidden}
 .mn .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:mnTw 2.4s infinite alternate}
 @keyframes mnTw{from{opacity:.2}to{opacity:1}}
-.mn .orb{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 0 26px rgba(255,190,225,.55);background:#2a1436;animation:mnBob 4s ease-in-out infinite}
-@keyframes mnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.mn .orb{position:relative;width:140px;height:140px;margin:0 auto;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 0 26px rgba(255,190,225,.55);background:#2a1436}
 .mn .orb svg{position:absolute;inset:0;width:100%;height:100%}
-.mn .surf{animation:mnSpin 40s linear infinite}
+.mn .surf{animation:mnSpin 8s linear infinite;transform-origin:50% 50%}
 .mn .orb:hover .surf{animation-play-state:paused}
 @keyframes mnSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .mn .nm{font:700 20px 'Unkempt',cursive;color:#ffd1e8;margin-top:8px;position:relative}
@@ -38,13 +37,13 @@
   <svg class="surf" viewBox="0 0 100 100">
    <defs><radialGradient id="mnGlow" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#fff8fc"/><stop offset=".7" stop-color="#ffd6ea"/><stop offset="1" stop-color="#f3a9cb"/></radialGradient></defs>
    <circle cx="50" cy="50" r="50" fill="url(#mnGlow)"/>
-   <circle cx="32" cy="28" r="7" fill="#f2b3d0" opacity=".6"/>
-   <circle cx="66" cy="35" r="10" fill="#f2b3d0" opacity=".5"/>
-   <circle cx="48" cy="64" r="12" fill="#f2b3d0" opacity=".45"/>
-   <circle cx="26" cy="58" r="5" fill="#f2b3d0" opacity=".6"/>
-   <circle cx="72" cy="68" r="6" fill="#f2b3d0" opacity=".55"/>
-   <circle cx="52" cy="22" r="4" fill="#f2b3d0" opacity=".5"/>
-   <circle cx="80" cy="50" r="3" fill="#f2b3d0" opacity=".5"/>
+   <circle cx="32" cy="28" r="7" fill="#e590b9" opacity=".6"/>
+   <circle cx="66" cy="35" r="10" fill="#e590b9" opacity=".5"/>
+   <circle cx="48" cy="64" r="12" fill="#e590b9" opacity=".45"/>
+   <circle cx="26" cy="58" r="5" fill="#e590b9" opacity=".6"/>
+   <circle cx="72" cy="68" r="6" fill="#e590b9" opacity=".55"/>
+   <circle cx="52" cy="22" r="4" fill="#e590b9" opacity=".5"/>
+   <circle cx="80" cy="50" r="3" fill="#e590b9" opacity=".5"/>
   </svg>
   <svg viewBox="0 0 100 100"><defs><mask id="mnMask"><rect width="100" height="100" fill="#fff"/><path id="mnLit" fill="#000"/></mask></defs><rect width="100" height="100" fill="rgba(23,11,34,.9)" mask="url(#mnMask)"/></svg>
  </div>
