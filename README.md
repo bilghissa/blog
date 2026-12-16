@@ -24,11 +24,11 @@ This folder has all the custom code behind your Blogger site. Every file starts 
 | `sidebar-gadgets/2-left-ipod-music-player.html` | Layout > left sidebar > iPod gadget (HTML/JavaScript gadget, id HTML2) |
 | `sidebar-gadgets/3-left-snapshots-camera.html` | Layout > left sidebar > "snapshots ♡" (HTML/JavaScript gadget, id HTML5) |
 | `sidebar-gadgets/4-right-about-me-zebra-card.html` | Layout > right sidebar > "about me ♡" (HTML/JavaScript gadget, id HTML1) |
-| `sidebar-gadgets/4b-left-roll-for-a-game.html` | Layout > left sidebar > "roll for a game ♡" (HTML/JavaScript gadget, id HTML11, under things i'm loving) |
 | `sidebar-gadgets/5-right-calendar.html` | Layout > right sidebar > "my calendar ♡" (HTML/JavaScript gadget, id HTML6; it replaced the blinkies) |
 | `sidebar-gadgets/6-right-sparkles-and-counter-style.html` | Layout > right sidebar > untitled "HTML/JavaScript" gadget right under "visitors" (id HTML7, hidden on the blog) |
 | `sidebar-gadgets/7-right-glitter-welcome.html` | Layout > right sidebar > untitled glitter "welcome" gadget (id HTML8, sits right before the calendar) |
 | `sidebar-gadgets/8-right-sticky-note-goals.html` | Layout > right sidebar > "december goals ♡" (id HTML9) |
+| `sidebar-gadgets/8b-right-roll-for-a-game.html` | Layout > right sidebar > "roll for a game ♡" (HTML/JavaScript gadget, id HTML12, under december goals) |
 | `sidebar-gadgets/9-footer-thank-you.html` | Layout > footer-1 > untitled HTML/JavaScript gadget |
 
 ## Set in Blogger, not in code
