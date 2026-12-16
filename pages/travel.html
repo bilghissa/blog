@@ -1,0 +1,127 @@
+<!-- =====================================================================
+  issa's blog: travel.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > travel (switch the editor to HTML view)
+  WHAT IT DOES:  Travel page: a phone-frame photo gallery (PHOTOS list), then two rows: latest "travel" post next to the poll (a Google Form, "travel poll (blog)", that counts everyone's votes), and the bucket list next to a random pic box.
+  HOW TO EDIT:  Add photos to PHOTOS and RANDOM_PICS. Posts show up here when you give them the label "travel".
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's TRAVEL page =====
+ To add photos: in the PHOTOS list below, paste an image link between the quotes after src:, and write a caption.
+ Add more lines in the same shape for more photos. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var PHOTOS = [
+  {src: "", caption: "first photo from abroad"},
+  {src: "", caption: "the view from my window"},
+  {src: "", caption: "a street i got lost on"},
+  {src: "", caption: "best meal so far"},
+  {src: "", caption: "airport outfit"}
+];
+/* RANDOM PIC: paste image links here. A random one shows each visit (click it for another). */
+var RANDOM_PICS = [
+  {src: "", caption: "a random moment &#9825;"}
+];
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.tv-wrap{display:flex;gap:16px;flex-wrap:wrap;font-family:'Sunshiney',cursive;color:#4a2a3a}
+.tv-main{flex:1 1 100%}
+.tv-grid{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:stretch}
+.tv-grid>div{display:flex;flex-direction:column}
+.tv-grid>div>.tv-h{align-self:flex-start}
+.tv-grid>div>.tv-box{flex:1}
+.tv-rand{display:flex;flex-direction:column;justify-content:center}
+.tv-rand .rp{flex:1;min-height:170px}
+.tv-poll iframe{width:100%;height:600px;border:0;border-radius:8px;display:block}
+@media(max-width:600px){.tv-grid{grid-template-columns:1fr}}
+.tv-rand{text-align:center;cursor:pointer}
+.tv-rand .rp{height:170px;border-radius:8px;background:#ffe3f1 center/cover;display:flex;align-items:center;justify-content:center;color:#ff6baf;border:3px solid #fff;box-shadow:0 0 0 2px #ff9cc8}
+.tv-rand small{display:block;margin-top:6px}
+.tv-h{font:700 22px 'Unkempt',cursive;color:#fff;background:linear-gradient(#ff9cc8,#ff5fa8);border-radius:12px 12px 0 0;padding:5px 12px;display:inline-block;margin:0}
+.tv-phone{position:relative;background:linear-gradient(#ff8cc0,#ff4fa3);border-radius:34px;padding:16px 56px 16px 46px;border:3px solid #fff;box-shadow:0 0 0 3px #ff9cc8}
+.tv-phone:before{content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:70px;border-radius:8px;background:#ffe3f1}
+.tv-phone:after{content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:3px solid #ffe3f1}
+.tv-screen{background:#111;border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tv-screen img{max-width:100%;max-height:100%;display:block;padding:0!important;background:none!important;box-shadow:none!important}
+.tv-empty{color:#ffb6d5;font-size:18px;text-align:center}
+.tv-cap{text-align:center;font:20px 'Unkempt',cursive;color:#d6337f;margin:8px 0 12px}
+.tv-strip{display:flex;align-items:center;gap:8px;background:linear-gradient(#ff8cc0,#ff4fa3);border-radius:18px;padding:12px;border:3px solid #fff;box-shadow:0 0 0 3px #ff9cc8}
+.tv-arrow{flex:0 0 30px;height:30px;border-radius:50%;background:#ffe3f1;color:#ff4fa3;border:0;font-size:16px;cursor:pointer}
+.tv-thumbs{flex:1;display:flex;gap:8px;overflow:hidden}
+.tv-thumb{flex:0 0 calc(33.3% - 6px);height:90px;border-radius:6px;background:#ffd6ea center/cover;cursor:pointer;border:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#ff6baf;font-size:12px;text-align:center}
+.tv-thumb.on{border-color:#fff700}
+.tv-box{background:#fff;border:2px dotted #ff6baf;border-radius:0 12px 12px 12px;padding:10px;margin-bottom:16px;font-size:15px}
+.tv-box ul{margin:0;padding-left:18px}
+.tv-box a{color:#d6337f}
+.tv-poll label{display:block;background:#ffe3f1;border-radius:8px;margin:4px 0;padding:3px 6px;cursor:pointer}
+.tv-poll .bar{height:6px;background:#ff6baf;border-radius:3px;margin-top:2px;width:0;transition:width .5s}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="tv-wrap">
+ <div class="tv-main">
+  <div class="tv-h">&#9829; photo gallery</div>
+  <div class="tv-phone"><div class="tv-screen" id="tvScreen"></div></div>
+  <div class="tv-cap" id="tvCap"></div>
+  <div class="tv-strip">
+   <button class="tv-arrow" onclick="tvGo(-1)">&#9664;</button>
+   <div class="tv-thumbs" id="tvThumbs"></div>
+   <button class="tv-arrow" onclick="tvGo(1)">&#9654;</button>
+  </div>
+ </div>
+ <div class="tv-grid">
+  <div>
+  <div class="tv-h">latest trip post</div>
+  <div class="tv-box" id="tvLatest">loading...</div>
+  </div>
+  <div>
+  <div class="tv-h">poll</div>
+  <div class="tv-box tv-poll" id="tvPoll">
+   <!-- POLL: a Google Form in your account ("travel poll (blog)"). Everyone's votes are counted together.
+        After voting, people tap "See previous responses" to see the bars and vote counts.
+        To change the question or choices, edit that form in Google Forms. -->
+   <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf6goJux-Zet_bkqqS69J3JexmJe-Y3uRNgkZosLyu98zupWA/viewform?embedded=true" loading="lazy">loading...</iframe>
+   <small>vote, then tap "see previous responses" for everyone's results &#9825;</small>
+  </div>
+  </div>
+  <div>
+  <div class="tv-h">bucket list</div>
+  <div class="tv-box">
+   <!-- BUCKET LIST: edit these -->
+   <ul><li>see a sunrise somewhere new</li><li>try one new food every week</li><li>fill a whole page of stamps</li></ul>
+  </div>
+  </div>
+  <div>
+  <div class="tv-h">random pic</div>
+  <div class="tv-box tv-rand" id="tvRand" title="click for another"><div class="rp" id="tvRandPic"></div><small id="tvRandCap"></small></div>
+  </div>
+ </div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ var i=0, s=document.getElementById('tvScreen'), c=document.getElementById('tvCap'), t=document.getElementById('tvThumbs');
+ function show(n){ i=(n+PHOTOS.length)%PHOTOS.length; var p=PHOTOS[i];
+  s.innerHTML = p.src ? '<img src="'+p.src+'" alt="">' : '<div class="tv-empty">&#9825; photo '+(i+1)+' goes here &#9825;</div>';
+  c.textContent = p.caption||''; 
+  var start=Math.max(0,Math.min(i-1,PHOTOS.length-3));
+  t.innerHTML=''; PHOTOS.slice(start,start+3).forEach(function(q,k){ var d=document.createElement('div'); d.className='tv-thumb'+(start+k===i?' on':''); if(q.src){d.style.backgroundImage='url("'+q.src+'")';} else {d.textContent='photo '+(start+k+1);} d.onclick=function(){show(start+k)}; t.appendChild(d);});
+ }
+ window.tvGo=function(d){show(i+d)}; show(0);
+ // random pic
+ var rp=document.getElementById('tvRandPic'), rc=document.getElementById('tvRandCap'), last=-1;
+ function rnd(){ var n=RANDOM_PICS.length, k=Math.floor(Math.random()*n); if(n>1&&k===last)k=(k+1)%n; last=k; var q=RANDOM_PICS[k];
+  if(q.src){rp.style.backgroundImage='url("'+q.src+'")';rp.innerHTML='';} else {rp.style.backgroundImage='';rp.innerHTML='&#9825; your random pic goes here &#9825;';}
+  rc.innerHTML=q.caption||''; }
+ document.getElementById('tvRand').onclick=rnd; rnd();
+})();
+function tvFeed(j){ var b=document.getElementById('tvLatest'); var e=(j.feed.entry||[]);
+ if(!e.length){b.innerHTML='no travel posts yet! give a post the label <b>travel</b> and it shows up here &#9825;';return;}
+ b.innerHTML=e.map(function(x){var l=x.link.filter(function(k){return k.rel=='alternate'})[0]; var im=x.media$thumbnail?'<img src="'+x.media$thumbnail.url.replace(/s72-c/,'s400')+'" style="width:100%;border-radius:8px;margin:4px 0">':''; var sm=(x.summary?x.summary.$t:'').slice(0,180); return '<div style="margin-bottom:12px"><a href="'+l.href+'" style="font:700 18px Unkempt,cursive">'+x.title.$t+'</a>'+im+'<div>'+sm+(sm?'...':'')+'</div></div>';}).join(''); }
+</script>
+<script src="/feeds/posts/default/-/travel?alt=json-in-script&max-results=3&callback=tvFeed"></script>

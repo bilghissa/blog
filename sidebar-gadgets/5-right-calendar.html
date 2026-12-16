@@ -1,0 +1,123 @@
+<!-- =====================================================================
+  issa's blog: 5-right-calendar.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > right sidebar > "my calendar ♡" (HTML/JavaScript gadget, id HTML6; it replaced the blinkies)
+  WHAT IT DOES:  Rose month calendar. Days with events get a heart; clicking a day opens it big. Your old blinkie code is saved in blogger-kit/gadgets/blinkies.html.
+  HOW TO EDIT:  Add events in the EVENTS list at the top: "2026-12-24": ["event one", "event two"],
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ROSE CALENDAR: a monthly calendar. Days with events get a little heart.
+  Click any day to open it big and read its events.
+  TO ADD EVENTS: add a line inside EVENTS below, like
+    "2026-12-24": ["christmas eve dinner", "pack for the trip"],
+  Date is year-month-day. Each event goes in quotes, separated by commas. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var EVENTS = {
+  "2026-12-20": ["example: write a new blog post"],
+  "2026-12-25": ["example: christmas with family", "example: open presents"],
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.rcal{background:#B4466E;border-radius:10px;padding:8px;box-shadow:0 3px 0 #8E2F53;font-family:'Cormorant Garamond',Georgia,serif;color:#FCE4EC;user-select:none}
+.rcal-top{position:relative;border-radius:6px;padding:14px 6px 8px;text-align:center;overflow:hidden;
+ background:radial-gradient(circle at 15% 30%,rgba(255,182,206,.45) 0 9px,transparent 10px),radial-gradient(circle at 80% 20%,rgba(255,210,225,.4) 0 7px,transparent 8px),radial-gradient(circle at 60% 75%,rgba(255,170,200,.4) 0 10px,transparent 11px),radial-gradient(circle at 30% 85%,rgba(255,220,232,.35) 0 6px,transparent 7px),radial-gradient(circle at 90% 70%,rgba(255,190,212,.4) 0 8px,transparent 9px),#C45A80}
+.rcal-month{font-family:'Pinyon Script',cursive;font-size:44px;line-height:1;color:#2A0A14;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.rcal-year{font-size:13px;letter-spacing:3px;color:#FFE3EC;margin-top:2px}
+.rcal-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.25);border:0;color:#fff;width:26px;height:26px;border-radius:50%;font-size:16px;cursor:pointer;line-height:26px;padding:0}
+.rcal-nav:hover{background:rgba(255,255,255,.45)}
+.rcal-prev{left:6px}.rcal-next{right:6px}
+.rcal-grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:6px;border-top:1px solid #E58FAE;border-left:1px solid #E58FAE}
+.rcal-grid>div{border-right:1px solid #E58FAE;border-bottom:1px solid #E58FAE;box-sizing:border-box}
+.rcal-dow{background:#F08FAE;color:#7A1F3F;font-size:10px;text-align:center;padding:3px 0;font-weight:700}
+.rcal-day{height:30px;padding:2px 3px;font-size:11px;cursor:pointer;position:relative;transition:background .15s}
+.rcal-day:hover{background:#C9577F}
+.rcal-day.today{background:#E9799E;color:#fff;font-weight:700}
+.rcal-day.has:after{content:'\2665';position:absolute;right:3px;bottom:1px;font-size:10px;color:#FFD1E0}
+.rcal-empty{height:30px;cursor:default}
+.rcal-hint{text-align:center;font-size:12px;margin-top:5px;color:#FFE3EC}
+.rcal-pop{position:fixed;inset:0;background:rgba(60,10,30,.55);display:none;align-items:center;justify-content:center;z-index:9999}
+.rcal-pop.open{display:flex}
+.rcal-card{background:#B4466E;color:#FFF3F7;width:min(480px,92vw);max-height:85vh;overflow:auto;border-radius:16px;padding:22px 26px;box-shadow:0 12px 40px rgba(0,0,0,.35);border:3px solid #F08FAE;transform:scale(.6);opacity:0;transition:transform .25s ease,opacity .25s ease;font-family:'Cormorant Garamond',Georgia,serif}
+.rcal-pop.open .rcal-card{transform:scale(1);opacity:1}
+.rcal-card h3{font-family:'Pinyon Script',cursive;font-weight:400;font-size:52px;margin:0;color:#2A0A14;line-height:1.1}
+.rcal-card .rcal-date{font-size:20px;letter-spacing:1px;margin:2px 0 14px;color:#FFD9E5}
+.rcal-card ul{list-style:none;padding:0;margin:0}
+.rcal-card li{background:#C9577F;border-left:5px solid #FFC2D6;border-radius:8px;padding:12px 14px;margin:0 0 10px;font-size:22px;line-height:1.3}
+.rcal-card li:before{content:'\2665  ';color:#FFD1E0}
+.rcal-card .rcal-none{font-size:22px;opacity:.85}
+.rcal-close{float:right;background:#F08FAE;color:#7A1F3F;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;font-weight:700}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="rcal" id="rcal">
+  <div class="rcal-top">
+    <button class="rcal-nav rcal-prev" id="rcalPrev" title="last month">&#8249;</button>
+    <div class="rcal-month" id="rcalMonth"></div>
+    <div class="rcal-year" id="rcalYear"></div>
+    <button class="rcal-nav rcal-next" id="rcalNext" title="next month">&#8250;</button>
+  </div>
+  <div class="rcal-grid" id="rcalGrid"></div>
+  <div class="rcal-hint">&#9825; click a day to see what's on &#9825;</div>
+</div>
+<div class="rcal-pop" id="rcalPop">
+  <div class="rcal-card">
+    <button class="rcal-close" id="rcalClose" title="close">&times;</button>
+    <h3 id="rcalPopDay"></h3>
+    <div class="rcal-date" id="rcalPopDate"></div>
+    <div id="rcalPopList"></div>
+  </div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  var pop=document.getElementById('rcalPop');
+  document.body.appendChild(pop); /* so the pop-out sits above everything */
+  function key(Y,M,D){return Y+'-'+String(M+1).padStart(2,'0')+'-'+String(D).padStart(2,'0');}
+  function draw(){
+    document.getElementById('rcalMonth').textContent=MONTHS[m];
+    document.getElementById('rcalYear').textContent=y;
+    var g=document.getElementById('rcalGrid'), h='';
+    DOW.forEach(function(d){h+='<div class="rcal-dow">'+d+'</div>';});
+    var first=new Date(y,m,1).getDay(), n=new Date(y,m+1,0).getDate();
+    for(var i=0;i<first;i++) h+='<div class="rcal-empty"></div>';
+    for(var d=1;d<=n;d++){
+      var k=key(y,m,d), c='rcal-day';
+      if(EVENTS[k]&&EVENTS[k].length) c+=' has';
+      if(y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()) c+=' today';
+      h+='<div class="'+c+'" data-d="'+d+'">'+d+'</div>';
+    }
+    var cells=first+n; while(cells%7){h+='<div class="rcal-empty"></div>';cells++;}
+    g.innerHTML=h;
+  }
+  function open(d){
+    var k=key(y,m,d), ev=EVENTS[k]||[], dt=new Date(y,m,d);
+    document.getElementById('rcalPopDay').textContent=DAYS[dt.getDay()];
+    document.getElementById('rcalPopDate').textContent=MONTHS[m]+' '+d+', '+y;
+    var esc=function(s){var t=document.createElement('div');t.textContent=s;return t.innerHTML;};
+    document.getElementById('rcalPopList').innerHTML = ev.length
+      ? '<ul>'+ev.map(function(e){return '<li>'+esc(e)+'</li>';}).join('')+'</ul>'
+      : '<div class="rcal-none">nothing planned yet &#9825;</div>';
+    pop.classList.add('open');
+  }
+  document.getElementById('rcalGrid').addEventListener('click',function(e){
+    var t=e.target.closest('.rcal-day'); if(t) open(+t.getAttribute('data-d'));
+  });
+  document.getElementById('rcalPrev').onclick=function(){m--; if(m<0){m=11;y--;} draw();};
+  document.getElementById('rcalNext').onclick=function(){m++; if(m>11){m=0;y++;} draw();};
+  document.getElementById('rcalClose').onclick=function(){pop.classList.remove('open');};
+  pop.addEventListener('click',function(e){ if(e.target===pop) pop.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') pop.classList.remove('open'); });
+  draw();
+})();
+</script>

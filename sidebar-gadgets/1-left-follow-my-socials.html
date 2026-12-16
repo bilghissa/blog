@@ -1,0 +1,40 @@
+<!-- =====================================================================
+  issa's blog: 1-left-follow-my-socials.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > left sidebar > "follow my socials!" (HTML/JavaScript gadget, id HTML4)
+  WHAT IT DOES:  Your Instagram, Pinterest, YouTube and Substack links, shown as old-school app icons drawn in code (SVG), so there are no image files to host.
+  HOW TO EDIT:  To change a link, edit the href="..." part of that icon.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<div class="socials">
+ <a href="https://www.instagram.com/bilghissa_" target="_blank" title="instagram">
+  <svg width="54" height="54" viewBox="0 0 54 54"><rect x="2" y="2" width="50" height="50" rx="10" fill="#7a5233" stroke="#3b2414" stroke-width="2"/><rect x="2" y="2" width="50" height="16" rx="10" fill="#e8dcc8"/><rect x="2" y="12" width="50" height="6" fill="#e8dcc8"/><rect x="8" y="6" width="3" height="9" fill="#2f6cb5"/><rect x="12" y="6" width="3" height="9" fill="#e23b2e"/><rect x="16" y="6" width="3" height="9" fill="#f4c22c"/><rect x="20" y="6" width="3" height="9" fill="#3aa346"/><rect x="38" y="6" width="8" height="7" rx="1" fill="#333"/><circle cx="27" cy="32" r="13" fill="#222" stroke="#e8dcc8" stroke-width="3"/><circle cx="27" cy="32" r="7" fill="#4a6fa0"/><circle cx="24" cy="29" r="2" fill="#cfe3ff"/></svg>
+  <span>instagram</span></a>
+ <a href="https://www.pinterest.com/bilghissaa/" target="_blank" title="pinterest">
+  <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#cb2027" stroke="#8a1015" stroke-width="2"/><circle cx="27" cy="27" r="25" fill="url(#pg)"/><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><text x="27" y="38" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="32" fill="#fff">P</text></svg>
+  <span>pinterest</span></a>
+ <a href="https://www.youtube.com/@bilghissa/posts" target="_blank" title="youtube">
+  <svg width="54" height="54" viewBox="0 0 54 54"><rect x="2" y="8" width="50" height="38" rx="10" fill="#e62117" stroke="#a3120b" stroke-width="2"/><rect x="2" y="8" width="50" height="16" rx="10" fill="#fff" fill-opacity=".25"/><polygon points="21,17 21,37 38,27" fill="#fff"/></svg>
+  <span>youtube</span></a>
+ <a href="https://substack.com/@bilghissa" target="_blank" title="substack">
+  <svg width="54" height="54" viewBox="0 0 54 54"><rect x="2" y="2" width="50" height="50" rx="10" fill="#ff6719" stroke="#b8440c" stroke-width="2"/><rect x="2" y="2" width="50" height="20" rx="10" fill="#fff" fill-opacity=".22"/><rect x="15" y="13" width="24" height="4" fill="#fff"/><rect x="15" y="21" width="24" height="4" fill="#fff"/><polygon points="15,29 39,29 39,43 27,36 15,43" fill="#fff"/></svg>
+  <span>substack</span></a>
+ <a href="https://letterboxd.com/bilghissa/" target="_blank" title="letterboxd">
+  <svg width="54" height="54" viewBox="0 0 54 54"><rect x="2" y="2" width="50" height="50" rx="10" fill="#202830" stroke="#0d1216" stroke-width="2"/><rect x="2" y="2" width="50" height="20" rx="10" fill="#fff" fill-opacity=".12"/><circle cx="15" cy="27" r="8" fill="#FF8000"/><circle cx="27" cy="27" r="8" fill="#00E054" fill-opacity=".9"/><circle cx="39" cy="27" r="8" fill="#40BCF4" fill-opacity=".9"/></svg>
+  <span>letterboxd</span></a>
+ <a href="https://www.goodreads.com/user/show/207255405-issa" target="_blank" title="goodreads">
+  <svg width="54" height="54" viewBox="0 0 54 54"><rect x="2" y="2" width="50" height="50" rx="10" fill="#F4F1EA" stroke="#8b7b5e" stroke-width="2"/><rect x="2" y="2" width="50" height="20" rx="10" fill="#fff" fill-opacity=".5"/><text x="27" y="37" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="#553B08">g</text></svg>
+  <span>goodreads</span></a>
+</div>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+#HTML4 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+#HTML4 .socials svg{width:40px;height:40px}
+#HTML4 .socials span{font-size:11px}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->

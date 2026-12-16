@@ -1,0 +1,29 @@
+<!-- =====================================================================
+  issa's blog: 9-footer-thank-you.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > footer-1 > untitled HTML/JavaScript gadget
+  WHAT IT DOES:  Centered pink glitter thank-you strip and a thank-you line at the bottom of every page.
+  HOW TO EDIT:  Swap the glitter link in url(...) for your own gif.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- FOOTER: glitter strip + thank you. To use your own gif, put its link inside url(...) below
+     (or replace the .ft-glitter div with <img src="YOUR-GIF-LINK" style="display:block;margin:0 auto">). -->
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.ft{text-align:center;padding:10px 0 4px}
+.ft-glitter{width:320px;max-width:90%;height:60px;margin:0 auto;border-radius:12px;border:3px solid #fff;outline:2px solid #FF9CC8;
+ background:url(https://dl2.glitter-graphics.net/pub/99/99472znutl5jkwj.gif) repeat;
+ display:flex;align-items:center;justify-content:center;font:700 26px 'Unkempt',cursive;color:#fff;
+ text-shadow:0 0 4px #D6337F,0 0 8px #FF4FA3,0 2px 0 #D6337F;letter-spacing:2px}
+.ft p{font:20px 'Sunshiney',cursive;color:#FF4FA3;margin:10px 0 0}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="ft">
+ <div class="ft-glitter">&#9825; thank you &#9825;</div>
+ <p>&#9825; you reached the bottom! thanks for reading, love issa &#9825;</p>
+</div>

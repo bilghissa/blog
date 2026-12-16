@@ -1,0 +1,129 @@
+/* =====================================================================
+   issa's blog: MAIN STYLE CODE (CSS)
+   ---------------------------------------------------------------------
+   WHERE THIS LIVES IN BLOGGER:
+     Theme > Customize > Advanced > Add CSS
+   WHAT IT DOES:
+     CSS decides how everything LOOKS: colors, fonts, borders, spacing.
+     It doesn't add content; it only styles what Blogger already shows.
+   HOW TO READ IT:
+     Each block starts with a "selector" (what to style, e.g. .post-outer)
+     followed by { rules }. Text between slash-star and star-slash, like
+     this, is a comment: the browser ignores it.
+   HOW TO CHANGE A COLOR:
+     Colors look like #FF4FA3. Swap one for another hex code
+     (google "color picker" to find codes), then paste the whole file
+     back into Add CSS and click Save.
+   ORDER MATTERS:
+     When two rules clash, the LATER one wins. That's why the v4 section
+     near the bottom can re-color things set up earlier.
+   ===================================================================== */
+
+
+/* Widths (set in Theme > Customize > Adjust widths): whole blog 1100px, left sidebar 310px, right sidebar 240px. */
+
+/* issa's blog theme v5: pink & green stripes + floating hearts, aqua polka dots, cloud header, light "luckiest girl" style layout.
+   Fonts: Unkempt (titles) + Sunshiney (text), loaded in the about-me gadget. */
+
+/* ---------- colors ---------- */
+:root { --pink:#FF6BAF; --pinkdk:#D6337F; --pinklt:#FFE6F1; --green:#BFDF9F; --aqua:#BDF3F0;
+  --dots: radial-gradient(#FF9CC8 2px, transparent 2.5px) 0 0/12px 12px, #BDF3F0; }
+
+/* ---------- background: green & white stripes with pink hearts ---------- */
+body, .body-fauxcolumn-outer {
+  font: 17px 'Sunshiney', cursive; color: #5a3a48;
+  background-color: #fff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23ffffff'/%3E%3Crect x='0' width='20' height='120' fill='%23dff0c8'/%3E%3Crect x='40' width='20' height='120' fill='%23dff0c8'/%3E%3Crect x='80' width='20' height='120' fill='%23dff0c8'/%3E%3Cpath d='M30 38c-4-6-12-3-10 3 1 4 10 10 10 10s9-6 10-10c2-6-6-9-10-3z' fill='%23ffb6d5' opacity='.8'/%3E%3Cpath d='M92 92c-3-4-9-2-8 2 1 3 8 8 8 8s7-5 8-8c1-4-5-6-8-2z' fill='%23ffc4e0' opacity='.8'/%3E%3C/svg%3E") !important;
+  background-repeat: repeat !important; background-attachment: fixed !important;
+}
+a, a:visited { color: var(--pinkdk); } a:hover { color: var(--pink); }
+
+/* ---------- the blog "page": light, centered, narrow ---------- */
+.content-outer { background: transparent; box-shadow: none; }
+.content-inner { background: rgba(255,255,255,.9); border: 0; outline: 0; border-radius: 0 0 18px 18px; padding: 10px 14px 24px; margin-top: 0; box-shadow: 0 0 0 2px #FFD1E6; }
+.main-outer, .main-inner { background: transparent; }
+
+/* ---------- header: pink cloud banner on an aqua polka-dot strip ---------- */
+.header-outer { background: var(--dots); border: 0; border-radius: 0; box-shadow: none; padding: 18px 0; }
+.Header { max-width: 600px; margin: 0 auto; background: #FBDDEB; border-radius: 80px; padding: 14px 20px 16px;
+  box-shadow: 0 0 0 5px #fff, 0 0 0 9px #F7B6D2, 0 0 0 14px #fff, 0 6px 18px 14px rgba(255,255,255,.6); }
+.Header h1, .Header h1 a { display: block; font: 700 54px 'Unkempt', cursive; color: #6b3b4b !important; text-align: center;
+  background: none; -webkit-text-fill-color: #6b3b4b; -webkit-text-stroke: 0; filter: none;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 4px 4px 0 #F7A6CB; }
+.Header .description { font: 17px 'Sunshiney', cursive; color: var(--pinkdk); text-align: center; margin: 4px 0 0; }
+
+/* ---------- tabs: small pink tabs in a row ---------- */
+.tabs-inner { padding: 6px 10px 0; }
+.tabs-inner .section:first-child ul, .tabs-inner .widget ul { background: transparent; border: 0; border-bottom: 2px solid #F7B6D2; text-align: left; }
+.tabs-inner .widget li { float: none; display: inline-block; }
+.tabs-inner .widget li a { font: 16px 'Unkempt', cursive; color: var(--pinkdk); background: #FBDDEB; border: 1px solid #F7B6D2; border-bottom: 0;
+  border-radius: 8px 8px 0 0; margin: 0 1px; padding: .35em .8em; box-shadow: none; }
+.tabs-inner .widget li a:before { content: '\2665  '; color: var(--pink); }
+.tabs-inner .widget li.selected a, .tabs-inner .widget li a:hover { background: var(--dots); color: var(--pinkdk); }
+
+/* ---------- posts: pink box with a green border ---------- */
+.date-header span { font: 14px 'Unkempt', cursive; color: #7FB55A; background: transparent; letter-spacing: 1px; text-transform: uppercase; padding: 0; }
+.post-outer { background: var(--pinklt); border: 1px solid var(--green); border-radius: 4px; padding: 16px 20px 12px; margin-bottom: 26px; box-shadow: none; }
+h3.post-title, h3.post-title a { font: 22px 'Unkempt', cursive; color: var(--pinkdk); }
+.post-body { font: 17px/1.6 'Sunshiney', cursive; color: #5a3a48; }
+.post-body:after { content: '\273F  \2740  \273F  \2740  \273F'; display: block; text-align: center; color: #FF9CC8; font-size: 20px; letter-spacing: 6px; margin-top: 14px; }
+.post-footer { background: transparent; border: 0; color: #a07; font-size: 13px; }
+.post-footer a, .blog-pager a, .comments a { color: var(--pinkdk) !important; }
+/* zebra frame on post photos */
+.post-body img, img.zebra { padding: 6px; border-radius: 3px; background: repeating-linear-gradient(115deg,#111 0 8px,#fff 8px 14px,#111 14px 19px,#fff 19px 30px); box-shadow: 0 0 0 2px #FF9CC8; max-width: 100%; height: auto; box-sizing: border-box; }
+/* hide "Home" and "Subscribe to: Posts" under the posts */
+.blog-feeds, .home-link, .feed-links { display: none !important; }
+
+/* ---------- sidebars: no boxes, just small polka-dot titles ---------- */
+.sidebar .widget { font: 15px 'Sunshiney', cursive; background: transparent; border: 0; box-shadow: none; padding: 0; margin: 0 0 20px; overflow: hidden; }
+.sidebar .widget h2, .footer-outer .widget h2, .widget h2.title {
+  font-family: 'Unkempt', cursive !important; font-size: 15px !important; color: var(--pinkdk) !important; text-transform: lowercase;
+  background: var(--dots) !important; border-radius: 12px; margin: 0 0 8px; padding: 4px 10px; text-align: center; letter-spacing: 1px; text-shadow: 1px 1px 0 #fff; }
+.sidebar img { max-width: 100%; height: auto; }
+.sidebar iframe { max-width: 100%; }
+.sidebar .title-script { font: 24px 'Unkempt', cursive; color: var(--pinkdk); text-align: center; }
+.img-slot { border: 2px dashed #FFB6D5; border-radius: 10px; background: #FFF5FA; color: var(--pink); text-align: center; padding: 22px 8px; font: 14px 'Sunshiney', cursive; }
+.blinkie, #HTML6 .widget-content { text-align: center; } .blinkie img, #HTML6 img { margin: 3px; image-rendering: pixelated; }
+#ReportAbuse1 { display: none !important; }
+
+/* about-me zebra card */
+.zebra-card { margin: 10px 0; padding: 10px; border-radius: 6px; background: repeating-linear-gradient(115deg,#111 0 9px,#fff 9px 15px,#111 15px 21px,#fff 21px 33px); box-shadow: 0 0 0 3px #FF9CC8; }
+.zc-in { background: #fff; border: 3px dotted #FF9CC8; border-radius: 4px; padding: 8px; font-size: 14px; }
+.zc-name { font: 700 22px 'Unkempt', cursive; color: var(--pinkdk); text-align: center; }
+.zc-pic { display: block; width: 100px; height: 100px; object-fit: cover; margin: 6px auto; border: 4px solid #FF9CC8; border-radius: 6px; background: #FFF5FA; color: var(--pink); text-align: center; line-height: 100px; font-size: 13px; }
+.zc-facts b { color: var(--pinkdk); text-transform: uppercase; font-family: 'Unkempt', cursive; }
+
+/* things i'm loving: compact pills, pink and aqua */
+#TextList2 ul { padding: 0; margin: 0; }
+#TextList2 li { display: inline-block; margin: 2px; padding: 1px 8px; border-radius: 10px; font-size: 13px; list-style: none; background: #FFE3F1; }
+#TextList2 li:nth-child(even) { background: var(--aqua); }
+#TextList2 li:before { content: '\2022 '; color: var(--pink); }
+#TextList1 ul { padding-left: 16px; }
+
+/* socials */
+.socials { display: flex; justify-content: center; gap: 16px; }
+.socials a { text-align: center; font: 13px 'Unkempt', cursive; color: #5a3a48 !important; text-decoration: none; }
+.socials svg { display: block; margin: 0 auto 3px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.2)); }
+.socials a:hover svg { transform: rotate(-6deg) scale(1.08); }
+
+/* ---------- footer ---------- */
+.footer-outer { color: var(--pinkdk); background: transparent; }
+.footer-outer .widget { background: transparent; border: 0; padding: 0 6px 10px; }
+.contact-form-button-submit { background: var(--pink) !important; border-color: #fff !important; color: #fff !important; font-family: 'Unkempt', cursive; border-radius: 12px; }
+
+/* hide Blogger's repeated featured / popular post boxes */
+.FeaturedPost, .PopularPosts { display: none !important; }
+
+/* ---------- sidebar order (lower = higher up) ---------- */
+#sidebar-left-1, #sidebar-right-1 { display: flex; flex-direction: column; }
+#HTML4 { order: 0; } #HTML2 { order: 1; } #HTML5 { order: 2; } #TextList2 { order: 4; } #ReportAbuse1 { order: 9; }
+#HTML1 { order: 1; } #HTML6 { order: 2; } #BlogSearch1 { order: 3; } #TextList1 { order: 4; } #Followers1 { order: 5; }
+
+/* center the cloud header */
+.header-inner { text-align: center; }
+.header-inner .Header, .header-inner .section { float: none !important; margin-left: auto !important; margin-right: auto !important; }
+.header-inner .section { max-width: 640px; }
+
+/* v5.1: less empty space inside the sidebars so the iPod and camera can be bigger */
+.main-inner .column-left-inner, .main-inner .column-right-inner { padding: 0 !important; }
+.sidebar.section, .main-inner .sidebar { margin: 0 8px !important; }

@@ -1,0 +1,84 @@
+<!-- =====================================================================
+  issa's blog: food-spots.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > food spots (HTML view)
+  WHAT IT DOES:  A pink world map with a heart pin for every place in SPOTS (your 166 saved Google Maps places live in the live page), plus a list underneath that shows 10 at a time with arrows.
+  HOW TO EDIT:  Add a line to SPOTS. Get lat/lon by right-clicking a place in Google Maps.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's FOOD SPOTS map (pink map) =====
+ To add a spot: copy one line in SPOTS and change it.
+ lat / lon: open Google Maps, right-click the place, and click the first line (the two numbers) to copy them. The first number is lat, the second is lon.
+ stars: 0 to 5 (0 hides the stars). note: your own words about it.
+ The list under the map shows 10 spots at a time; the arrows flip through the rest.
+ These spots came from the shared Google Maps list you sent (Dec 2026). -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var SPOTS = [
+  /* your 166 saved places are in the live page (Blogger > Pages > food spots). Copy the list from there if you need it here. */
+];
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.fm{font-family:'Sunshiney',cursive;color:#4a2a3a}
+.fm-frame{border-radius:18px;padding:8px;background:radial-gradient(#FF9CC8 2.5px,transparent 3px) 0 0/16px 16px,#BDF3F0;box-shadow:0 0 0 2px #fff,0 0 0 4px #FF9CC8}
+#fmMap{height:340px;border-radius:12px;overflow:hidden;background:#FFE3F1}
+/* this filter turns the grey map pink */
+#fmMap .leaflet-tile-pane{filter:sepia(1) saturate(5) hue-rotate(285deg) brightness(1.02)}
+#fmMap img{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;max-width:none!important}
+.fm-heart{font-size:26px;line-height:26px;color:#FF1F8E;text-shadow:0 0 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,2px 3px 2px rgba(0,0,0,.3)}
+.leaflet-popup-content{font:15px 'Sunshiney',cursive;color:#4a2a3a}
+.leaflet-popup-content b{font-family:'Unkempt',cursive;color:#D6337F;font-size:17px}
+.fm-stars{color:#FFB300}
+.fm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.fm-card{background:#fff;border:2px solid #FFB6D5;border-radius:12px;padding:8px;cursor:pointer;box-shadow:3px 3px 0 #BDF3F0}
+.fm-card b{display:block;font-family:'Unkempt',cursive;color:#D6337F}
+.fm-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;font:18px 'Unkempt',cursive;color:#D6337F}
+.fm-pager button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#FF6BAF;color:#fff;font-size:16px;cursor:pointer;box-shadow:0 0 0 2px #FF9CC8}
+.fm-pager button:disabled{opacity:.35;cursor:default}
+.fm-card small{display:block;color:#8a6a7a}
+.fm-tip{font-size:14px;text-align:center;color:#D6337F;margin-top:6px}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="fm">
+ <div class="fm-frame"><div id="fmMap"></div></div>
+ <div class="fm-tip">&#9825; click a heart, drag to move, scroll or pinch to zoom &#9825;</div>
+ <div class="fm-list" id="fmList"></div>
+ <div class="fm-pager"><button id="fmPrev">&#9664;</button><span id="fmPage"></span><button id="fmNext">&#9654;</button></div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ function st(n){var s='';for(var k=1;k<=5;k++)s+=k<=n?'★':'☆';return '<span class="fm-stars">'+s+'</span>';}
+ function go(){
+  if(!window.L){return setTimeout(go,200);}
+  var map=L.map('fmMap',{worldCopyJump:true,scrollWheelZoom:false}).setView([25,10],1);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,
+   attribution:'Tiles &copy; Esri'}).addTo(map);
+  map.on('click',function(){map.scrollWheelZoom.enable();});
+  var icon=L.divIcon({className:'',html:'<div class="fm-heart">&#9829;</div>',iconSize:[26,26],iconAnchor:[13,22],popupAnchor:[0,-18]});
+  var marks=SPOTS.map(function(p){return L.marker([p.lat,p.lon],{icon:icon}).addTo(map)
+    .bindPopup('<b>'+p.name+'</b>'+(p.city?'<br>'+p.city:'')+(p.stars?' '+st(p.stars):'')+(p.note?'<br>'+p.note:''));});
+  var PER=10, page=0, list=document.getElementById('fmList');
+  function draw(){
+   var pages=Math.ceil(SPOTS.length/PER)||1; page=Math.max(0,Math.min(page,pages-1));
+   var from=page*PER, part=SPOTS.slice(from,from+PER);
+   list.innerHTML=part.map(function(p,k){return '<div class="fm-card" data-i="'+(from+k)+'"><b>'+p.name+'</b><small>'+(p.city||'')+'</small>'+(p.stars?st(p.stars):'')+'</div>';}).join('');
+   document.getElementById('fmPage').textContent=(from+1)+'-'+Math.min(from+PER,SPOTS.length)+' of '+SPOTS.length;
+   document.getElementById('fmPrev').disabled=page===0; document.getElementById('fmNext').disabled=page>=pages-1;
+   [].forEach.call(list.querySelectorAll('.fm-card'),function(c){c.onclick=function(){var i=+c.getAttribute('data-i');map.setView([SPOTS[i].lat,SPOTS[i].lon],14);marks[i].openPopup();document.getElementById('fmMap').scrollIntoView({behavior:'smooth',block:'center'});};});
+  }
+  document.getElementById('fmPrev').onclick=function(){page--;draw();};
+  document.getElementById('fmNext').onclick=function(){page++;draw();};
+  draw();
+ }
+ go();
+})();
+</script>

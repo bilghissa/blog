@@ -1,0 +1,83 @@
+<!-- =====================================================================
+  issa's blog: tips-n-chat.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > tips n chat (HTML view)
+  WHAT IT DOES:  A form with a dropdown (tip, food rec, question...). It sends the note to your Google Form "send issa something (blog messages)"; Google emails you each new one and you can read them all under Responses. Public chat happens in the comments.
+  HOW TO EDIT:  Edit the <option> lines to change the dropdown choices.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's TIPS N CHAT =====
+ Visitors pick what they're sending from the dropdown. Their note goes to your Google Form
+ "send issa something" (read it under Responses). Public chat happens in the comments below.
+ To change the dropdown choices, edit the <option> lines. -->
+<link href="https://fonts.googleapis.com/css2?family=Unkempt:wght@700&family=Sunshiney&display=swap" rel="stylesheet">
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.tc{font-family:'Sunshiney',cursive;font-size:17px}
+.tc-box{background:#fff;border:3px solid #111;border-radius:16px;box-shadow:6px 6px 0 #9B5DE5;padding:18px 20px;margin:10px 0 24px}
+.tc-box h3{font:700 24px 'Unkempt',cursive;margin:0 0 6px;color:#FF4FA3}
+.tc label{display:block;margin:10px 0 4px;color:#111}
+.tc select,.tc input,.tc textarea{width:100%;box-sizing:border-box;font:16px 'Sunshiney',cursive;border:2px solid #111;border-radius:10px;padding:8px 10px;background:#FFF5FA}
+.tc select{background:#D3F6F2}
+.tc textarea{min-height:110px}
+.tc button{margin-top:12px;font:700 18px 'Unkempt',cursive;color:#fff;background:linear-gradient(90deg,#FF4FA3,#FF7A00);border:2px solid #111;border-radius:30px;padding:8px 22px;cursor:pointer;box-shadow:3px 3px 0 #111}
+.tc button:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #111}
+.tc-msg{margin-top:10px;color:#22C3B5}
+.tc-pills span{display:inline-block;margin:3px;padding:3px 10px;border-radius:20px;border:2px solid #111;font-size:14px}
+.tc-pills span:nth-child(1){background:#FFD1E8}.tc-pills span:nth-child(2){background:#D3F6F2}
+.tc-pills span:nth-child(3){background:#FFE6CC}.tc-pills span:nth-child(4){background:#E9DBFB}.tc-pills span:nth-child(5){background:#fff}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="tc">
+ <div class="tc-box">
+  <h3>&#9829; send issa something</h3>
+  <div class="tc-pills"><span>travel tips</span><span>food recs</span><span>study abroad q's</span><span>post ideas</span><span>just saying hi</span></div>
+  <label for="tcType">what are you sending?</label>
+  <select id="tcType">
+   <option>a travel tip</option>
+   <option>a food spot rec</option>
+   <option>a study abroad question</option>
+   <option>a post idea</option>
+   <option>just saying hi ♡</option>
+   <option>something else</option>
+  </select>
+  <label for="tcName">your name</label><input id="tcName" placeholder="name or nickname">
+  <label for="tcEmail">your email (optional, only issa sees it)</label><input id="tcEmail" type="email" placeholder="you@email.com">
+  <label for="tcText">your message</label><textarea id="tcText" placeholder="spill ♡"></textarea>
+  <button type="button" id="tcSend">send ♡</button>
+  <div class="tc-msg" id="tcMsg"></div>
+ </div>
+ <div class="tc-box" style="box-shadow:6px 6px 0 #22C3B5">
+  <h3 style="color:#9B5DE5">&#9829; the chat</h3>
+  <p>want everyone to see it? leave it in the comments below and chat with other readers ♡</p>
+ </div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+/* messages go to issa's Google Form "send issa something".
+   read them in Google Forms > Responses (or the linked sheet). */
+(function(){
+ var FORM='https://docs.google.com/forms/d/e/1FAIpQLScDhHnQGWZn8RR8KtcuPfJORKJGUbeE5g5Jh0hiFofJlWowmg/formResponse';
+ var b=document.getElementById('tcSend'),m=document.getElementById('tcMsg'),H=String.fromCharCode(9825);
+ b.onclick=function(){
+  var t=document.getElementById('tcType').value,n=document.getElementById('tcName').value.trim(),
+      e=document.getElementById('tcEmail').value.trim(),x=document.getElementById('tcText').value.trim();
+  if(!x){m.textContent='write a message first '+H;return;}
+  if(e && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent='that email looks off '+H;return;}
+  var d=new URLSearchParams();
+  d.append('entry.1361865499',t); d.append('entry.1638233516',n);
+  d.append('entry.642802817',e); d.append('entry.1668073939',x);
+  b.disabled=true; m.textContent='sending...';
+  fetch(FORM,{method:'POST',mode:'no-cors',body:d}).then(function(){
+   m.textContent='sent! thank you '+H; document.getElementById('tcText').value='';
+  }).catch(function(){
+   m.textContent='oops, that did not send. try the comments below '+H;
+  }).then(function(){b.disabled=false;});
+ };
+})();
+</script>
