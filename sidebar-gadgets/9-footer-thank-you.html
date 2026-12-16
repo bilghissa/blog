@@ -2,7 +2,7 @@
   issa's blog: 9-footer-thank-you.html
   ---------------------------------------------------------------------
   WHERE THIS LIVES IN BLOGGER:  Layout > footer-1 > untitled HTML/JavaScript gadget
-  WHAT IT DOES:  Centered pink glitter thank-you strip and a thank-you line at the bottom of every page.
+  WHAT IT DOES:  Centered pink glitter thank-you strip and a thank-you line at the bottom of every page. Easter egg: clicking the glitter 4 times pops up a sparkly i love you heart.
   HOW TO EDIT:  Swap the glitter link in url(...) for your own gif.
   HOW THIS FILE IS BUILT (top to bottom):
     • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
@@ -11,15 +11,31 @@
     • <script> at the end    = what it DOES (fills in your list, handles clicks).
   To update the blog: copy this whole file and paste it over the old code in Blogger.
   ===================================================================== -->
-<!-- FOOTER: glitter strip + thank you. To use your own gif, put its link inside url(...) below
+<!-- FOOTER: glitter strip + thank you. EASTER EGG: click the glitter 4 times for a sparkly heart. To use your own gif, put its link inside url(...) below
      (or replace the .ft-glitter div with <img src="YOUR-GIF-LINK" style="display:block;margin:0 auto">). -->
 <!-- ---------- LOOK: styling for this widget/page ---------- -->
 <style>
+/* center the Translate box under the footer */
+.footer-inner table.columns-2 td.first.columns-cell{display:none}
+.footer-inner table.columns-2,.footer-inner table.columns-2 tbody,.footer-inner table.columns-2 tr,.footer-inner table.columns-2 td.columns-cell{display:block;width:100%!important;text-align:center}
+#Translate1,#Translate1 h2,#google_translate_element{text-align:center!important;margin-left:auto;margin-right:auto}
+
 .ft{text-align:center;padding:10px 0 4px}
 .ft-glitter{width:320px;max-width:90%;height:60px;margin:0 auto;border-radius:12px;border:3px solid #fff;outline:2px solid #FF9CC8;
  background:url(https://dl2.glitter-graphics.net/pub/99/99472znutl5jkwj.gif) repeat;
  display:flex;align-items:center;justify-content:center;font:700 26px 'Unkempt',cursive;color:#fff;
  text-shadow:0 0 4px #D6337F,0 0 8px #FF4FA3,0 2px 0 #D6337F;letter-spacing:2px}
+.ft-glitter{cursor:pointer;user-select:none}
+.ee{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(255,214,234,.55);animation:eeIn .4s ease}
+@keyframes eeIn{from{opacity:0}to{opacity:1}}
+.ee-h{position:relative;width:300px;height:280px;animation:eePop .7s cubic-bezier(.3,1.6,.5,1),eeBeat 1.1s .7s ease-in-out infinite}
+@keyframes eePop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1)}}
+@keyframes eeBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(.97)}45%{transform:scale(1.06)}}
+.ee-h svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #ff4fa3)}
+.ee-t{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 38px 'Unkempt',cursive;color:#fff;text-shadow:0 0 6px #d6337f,0 2px 0 #d6337f}
+.ee-s{position:absolute;color:#fff;font-size:22px;animation:eeTw 1.2s ease-in-out infinite;text-shadow:0 0 6px #fff,0 0 12px #ff9cc8}
+@keyframes eeTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.ee-x{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:16px 'Sunshiney',cursive;color:#d6337f}
 .ft p{font:20px 'Sunshiney',cursive;color:#FF4FA3;margin:10px 0 0}
 </style>
 <!-- ---------- LAYOUT: the boxes on the page ---------- -->
@@ -27,3 +43,17 @@
  <div class="ft-glitter">&#9825; thank you &#9825;</div>
  <p>&#9825; you reached the bottom! thanks for reading, love issa &#9825;</p>
 </div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ var g=document.querySelector('.ft-glitter'), n=0, t; if(!g)return;
+ g.addEventListener('click',function(){ n++; clearTimeout(t); t=setTimeout(function(){n=0},2500);
+  g.style.transform='scale('+(1+n*0.04)+')'; setTimeout(function(){g.style.transform=''},150);
+  if(n<4)return; n=0;
+  var o=document.createElement('div'); o.className='ee';
+  var sp=''; for(var i=0;i<14;i++){ sp+='<span class="ee-s" style="left:'+Math.round(Math.random()*100)+'%;top:'+Math.round(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+String.fromCharCode(10022)+'</span>'; }
+  o.innerHTML='<div class="ee-h"><svg viewBox="0 0 100 92"><defs><linearGradient id="eeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9cc8"><animate attributeName="stop-color" values="#ff9cc8;#ff4fa3;#ff9cc8" dur="2s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#d6337f"><animate attributeName="stop-color" values="#d6337f;#ff7ab8;#d6337f" dur="2s" repeatCount="indefinite"/></stop></linearGradient></defs><path d="M50 88 C20 66 2 48 2 28 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 28 C98 48 80 66 50 88 Z" fill="url(#eeg)" stroke="#fff" stroke-width="3"/></svg><div class="ee-t">i love you!</div>'+sp+'<div class="ee-x">(click anywhere to close)</div></div>';
+  o.onclick=function(){o.remove()}; document.body.appendChild(o);
+ });
+})();
+</script>

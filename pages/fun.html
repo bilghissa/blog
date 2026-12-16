@@ -1,0 +1,329 @@
+<!-- =====================================================================
+  issa's blog: fun.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Pages > fun (HTML view)
+  WHAT IT DOES:  Fun page: a dice that picks one of 6 games (dress-up doll, fortune cookie with 50 fortunes, retro bowling, virtual pet, tic-tac-toe, find it).
+  HOW TO EDIT:  Add fortunes to FORTUNES; change find-it items in FIND_ITEMS.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- ===== issa's FUN page =====
+ Visitors roll the dice. The number picks a game:
+ 1 dress-up doll, 2 fortune cookie, 3 bowling, 4 virtual pet, 5 tic-tac-toe, 6 find it.
+ To add fortunes, edit the FORTUNES list. To change find-it items, edit FIND_ITEMS. -->
+<!-- ---------- YOUR CONTENT: edit the list below ---------- -->
+<script>
+var FORTUNES = [
+ "a plane ticket is in your near future.",
+ "someone is thinking about you right now.",
+ "your next photo dump will be iconic.",
+ "a stranger will compliment your outfit this week.",
+ "the best things are found when you get a little lost.",
+ "say yes to the little adventure.",
+ "your glow up is already happening.",
+ "good news is coming in a text message.",
+ "you will find the perfect cafe by accident.",
+ "trust the plot twist.",
+ "a new friend is closer than you think.",
+ "your passport is about to get busy.",
+ "today is a good day to romanticize your life.",
+ "the answer is yes, but slow down.",
+ "you are the main character this week.",
+ "something you lost will turn up again.",
+ "a sweet treat will fix your mood.",
+ "your kindness will come back to you twice.",
+ "pack light, dream big.",
+ "the universe likes your playlist.",
+ "a surprise invite is on its way.",
+ "you will laugh until you cry soon.",
+ "your next chapter is the best one yet.",
+ "wear the cute outfit. the day deserves it.",
+ "someone admires you more than you know.",
+ "a small risk will pay off big.",
+ "you will taste something new and love it.",
+ "rest is productive too.",
+ "luck is on your side this month.",
+ "a letter or message will make you smile.",
+ "your hard work is about to show.",
+ "follow the pink sky.",
+ "your intuition is right. listen to it.",
+ "a sunset will stop you in your tracks.",
+ "you will learn a word in a new language.",
+ "good things come to those who hydrate.",
+ "you are exactly where you need to be.",
+ "a cozy night in is calling your name.",
+ "the train you almost missed leads somewhere magic.",
+ "your smile will open a door.",
+ "money will find its way back to you.",
+ "a memory made this week will last forever.",
+ "you will be brave when it counts.",
+ "say the thing. they want to hear it.",
+ "your favorite song will play at the perfect moment.",
+ "a new hobby will steal your heart.",
+ "the stars say: treat yourself.",
+ "you will find beauty in an ordinary street.",
+ "love is louder than worry.",
+ "you're going to be okay. better than okay."
+];
+var FIND_ITEMS = [
+ [0x1F4A1,"lamp"],[0x1F380,"bow"],[0x1F36D,"lollipop"],[0x1F48D,"ring"],[0x1F45B,"purse"],[0x1F460,"heel"],
+ [0x1F4F7,"camera"],[0x1F3A7,"headphones"],[0x1F4DA,"books"],[0x1F9F8,"teddy bear"],[0x1F338,"flower"],[0x1F353,"strawberry"],
+ [0x1F370,"cake"],[0x1F48C,"love letter"],[0x1F451,"crown"],[0x1F9E6,"socks"],[0x1F453,"glasses"],[0x1F4BF,"cd"],
+ [0x2615,"coffee"],[0x1F31F,"star"],[0x1F984,"unicorn"],[0x1F980,"crab"],[0x1F9C1,"cupcake"],[0x1F4F1,"phone"],
+ [0x1F511,"key"],[0x1F3B2,"dice"],[0x1F3C0,"ball"],[0x1F3A8,"paint"],[0x1F9F4,"lotion"],[0x1F484,"lipstick"]
+];
+</script>
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.fn{font-family:'Sunshiney',cursive;color:#4a2a3a;text-align:center;max-width:720px;margin:0 auto}
+.fn-title{font:700 34px 'Unkempt',cursive;color:#d6337f;margin:4px 0 2px}
+.fn-sub{font-size:17px;margin-bottom:14px}
+.fn-stage{position:relative;min-height:460px;background:radial-gradient(#FF9CC8 2px,transparent 2.5px) 0 0/14px 14px,#E3FAF7;border:3px solid #fff;outline:3px solid #ff9cc8;border-radius:18px;padding:18px;box-sizing:border-box;overflow:hidden}
+.fn-btn{font:700 18px 'Unkempt',cursive;color:#fff;background:linear-gradient(#ff9cc8,#ff4fa3);border:2px solid #fff;outline:2px solid #ff6baf;border-radius:999px;padding:6px 18px;margin:6px;cursor:pointer}
+.fn-btn.alt{background:linear-gradient(#8EEAE0,#22C3B5);outline-color:#22C3B5}
+.fn-h{font:700 26px 'Unkempt',cursive;color:#d6337f;margin:0 0 8px}
+.fn-msg{font-size:18px;min-height:26px;margin:8px 0;color:#d6337f}
+/* dice */
+.dz{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;transition:opacity .5s,transform .5s}
+.dz.gone{opacity:0;transform:scale(.6);pointer-events:none}
+.die{width:130px;height:130px;background:#fff;border-radius:24px;box-shadow:inset 0 -8px 0 #ffd1e3,0 10px 0 #ff9cc8,0 14px 24px rgba(214,51,127,.3);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-sizing:border-box;cursor:pointer;margin:20px}
+.die i{width:24px;height:24px;border-radius:50%;background:#ff4fa3;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.roll{animation:droll 1.4s cubic-bezier(.3,.7,.4,1)}
+@keyframes droll{0%{transform:rotate(0) scale(1)}25%{transform:rotate(240deg) scale(1.15) translateY(-30px)}50%{transform:rotate(480deg) scale(.9)}75%{transform:rotate(650deg) scale(1.08) translateY(-12px)}100%{transform:rotate(720deg) scale(1)}}
+.dz-games{font-size:15px;opacity:.8;max-width:380px}
+.gm{display:none}.gm.on{display:block;animation:gmin .5s ease}
+@keyframes gmin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+/* doll */
+.dl-wrap{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.dl-ctrl{display:grid;grid-template-columns:auto auto auto;gap:6px;align-items:center;font-size:17px}
+.dl-ctrl button{width:34px;height:34px;border-radius:50%;border:2px solid #ff6baf;background:#fff;color:#ff4fa3;font-size:15px;cursor:pointer}
+/* cookie */
+.ck{position:relative;width:260px;height:220px;margin:10px auto;cursor:pointer}
+.ck svg{position:absolute;left:0;top:0;width:260px;height:200px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.ck.shake svg{animation:ckshake .3s}
+@keyframes ckshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.ck.open .ckL{transform:translate(-70px,20px) rotate(-25deg)}
+.ck.open .ckR{transform:translate(70px,20px) rotate(25deg)}
+.ck-paper{position:absolute;left:50%;top:95px;width:0;height:46px;transform:translateX(-50%);overflow:hidden;border-radius:4px;
+ background:linear-gradient(90deg,#fff,#ffe3f1,#e3faf7,#fff6c2,#fff);background-size:300% 100%;box-shadow:0 3px 8px rgba(0,0,0,.15);z-index:1;opacity:0}
+.ck.open .ck-paper{animation:paperOut 1.3s .35s forwards,paperWave 2.4s 1.6s ease-in-out infinite,paperColor 4s linear infinite}
+@keyframes paperOut{0%{width:0;opacity:1}100%{width:300px;opacity:1}}
+@keyframes paperWave{0%,100%{transform:translateX(-50%) skewY(0) rotate(0)}25%{transform:translateX(-50%) skewY(2deg) rotate(-1deg)}75%{transform:translateX(-50%) skewY(-2deg) rotate(1deg)}}
+@keyframes paperColor{0%{background-position:0 0}100%{background-position:300% 0}}
+.ck-paper span{display:block;white-space:nowrap;font:16px/46px 'Sunshiney',cursive;color:#c0266f;padding:0 12px;overflow:hidden;text-overflow:ellipsis}
+.ck-fortune{font:700 20px 'Unkempt',cursive;color:#d6337f;min-height:30px;margin-top:20px}
+/* bowling */
+.bw canvas{width:100%;max-width:340px;border:4px solid #fff;outline:3px solid #ff9cc8;border-radius:10px;image-rendering:pixelated;cursor:crosshair;background:#2b1530}
+/* pet */
+.pt-yard{position:relative;height:300px;border-radius:14px;background:linear-gradient(#bdf3f0 0 55%,#b9e88a 55%);overflow:hidden;border:3px solid #fff;outline:2px solid #ff9cc8}
+.pt-pet{position:absolute;font-size:72px;line-height:1;cursor:pointer;transition:left 1.8s ease-in-out,top 1.8s ease-in-out;user-select:none}
+.pt-pet .bod{display:inline-block;animation:bob .6s ease-in-out infinite alternate}
+.pt-pet.flip .bod{transform:scaleX(-1)}
+@keyframes bob{from{translate:0 0}to{translate:0 -8px}}
+.pt-heart{position:absolute;font-size:26px;color:#ff4fa3;pointer-events:none;animation:floatUp 1.2s ease-out forwards}
+@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
+.pt-bar{height:14px;border-radius:999px;background:#fff;border:2px solid #ff9cc8;overflow:hidden;max-width:260px;margin:6px auto}
+.pt-bar div{height:100%;background:linear-gradient(90deg,#ff9cc8,#ff4fa3);transition:width .4s}
+/* tic tac toe */
+.tt{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center;margin:10px auto}
+.tt button{width:90px;height:90px;border-radius:16px;border:3px solid #fff;outline:2px solid #ff9cc8;background:#fff5fa;font:700 52px 'Unkempt',cursive;cursor:pointer;color:#ff4fa3}
+.tt button.o{color:#22C3B5}.tt button.win{background:#fff6c2}
+/* find it */
+.fi-board{position:relative;height:340px;border-radius:14px;background:#fff5fa;border:3px solid #fff;outline:2px solid #ff9cc8;overflow:hidden}
+.fi-board span{position:absolute;font-size:34px;cursor:pointer;user-select:none;transition:transform .15s}
+.fi-board span:hover{transform:scale(1.2)}
+.fi-board span.hit{animation:found .7s forwards}
+@keyframes found{50%{transform:scale(2) rotate(20deg)}100%{transform:scale(0)}}
+.fi-target{font:700 22px 'Unkempt',cursive;color:#d6337f}
+.fi-target b{font-size:30px}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="fn">
+ <div class="fn-title">&#9825; fun &#9825;</div>
+ <div class="fn-sub">roll the dice and see which game you get!</div>
+ <div class="fn-stage">
+  <div class="dz" id="dz">
+   <div class="die" id="die" title="click to roll"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <button class="fn-btn" type="button" id="dieBtn">roll the dice!</button>
+   <div class="dz-games">1 dress-up &middot; 2 fortune cookie &middot; 3 bowling &middot; 4 virtual pet &middot; 5 tic-tac-toe &middot; 6 find it</div>
+  </div>
+  <div class="gm" data-g="1"><div class="fn-h">dress-up doll</div>
+   <div class="dl-wrap"><svg id="doll" viewBox="0 0 200 300" width="200" height="300"></svg>
+    <div><div class="dl-ctrl" id="dlCtrl"></div><button class="fn-btn" type="button" id="dlRand">random outfit</button></div></div></div>
+  <div class="gm" data-g="2"><div class="fn-h">fortune cookie</div><div class="fn-msg" id="ckMsg">tap the cookie to crack it open (4 taps)</div>
+   <div class="ck" id="ck"><div class="ck-paper" id="ckPaper"><span id="ckText"></span></div>
+    <svg class="ckL" viewBox="0 0 260 200"><path d="M130 40 C70 40 25 80 30 130 C35 165 90 170 130 140 Z" fill="#F2B45C" stroke="#C98425" stroke-width="4"/><path d="M60 120 C80 105 105 110 125 130" fill="none" stroke="#E09A3C" stroke-width="4"/><g id="crL" stroke="#7a4a12" stroke-width="3" fill="none" stroke-linecap="round"></g></svg>
+    <svg class="ckR" viewBox="0 0 260 200"><path d="M130 40 C190 40 235 80 230 130 C225 165 170 170 130 140 Z" fill="#F5BD68" stroke="#C98425" stroke-width="4"/><path d="M200 120 C180 105 155 110 135 130" fill="none" stroke="#E09A3C" stroke-width="4"/><g id="crR" stroke="#7a4a12" stroke-width="3" fill="none" stroke-linecap="round"></g></svg>
+   </div>
+   <div class="ck-fortune" id="ckFortune"></div>
+   <button class="fn-btn alt" type="button" id="ckAgain" style="display:none">new cookie</button></div>
+  <div class="gm" data-g="3"><div class="fn-h">retro bowling</div><div class="fn-msg" id="bwMsg">click where you want to aim, the ball rolls there!</div>
+   <div class="bw"><canvas id="bw" width="170" height="240"></canvas></div>
+   <button class="fn-btn alt" type="button" id="bwReset">set up pins</button></div>
+  <div class="gm" data-g="4"><div class="fn-h" id="ptName">your pet</div><div class="fn-msg" id="ptMsg">click your pet to pet it!</div>
+   <div class="pt-yard" id="ptYard"><div class="pt-pet" id="ptPet"><span class="bod" id="ptBod"></span></div></div>
+   <div>happiness</div><div class="pt-bar"><div id="ptHap" style="width:40%"></div></div>
+   <button class="fn-btn" type="button" id="ptFeed">give a treat</button><button class="fn-btn alt" type="button" id="ptNew">new pet</button></div>
+  <div class="gm" data-g="5"><div class="fn-h">tic-tac-toe</div><div class="fn-msg" id="ttMsg">you are X</div>
+   <div class="tt" id="tt"></div>
+   <button class="fn-btn" type="button" id="ttNew">new game</button><button class="fn-btn alt" type="button" id="ttRand">random game</button></div>
+  <div class="gm" data-g="6"><div class="fn-h">find it!</div><div class="fi-target" id="fiTarget"></div><div class="fn-msg" id="fiMsg"></div>
+   <div class="fi-board" id="fiBoard"></div>
+   <button class="fn-btn alt" type="button" id="fiNew">shuffle</button></div>
+  <div id="fnBack" style="display:none;margin-top:12px"><button class="fn-btn" type="button" id="fnRoll">roll again</button></div>
+ </div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ var E=function(id){return document.getElementById(id)}, ch=function(c){return String.fromCodePoint(c)}, H=String.fromCharCode(9825);
+ function rnd(n){return Math.floor(Math.random()*n)}
+ /* ---- dice ---- */
+ var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}, die=E('die'), dz=E('dz'), rolling=false;
+ function face(n){[].forEach.call(die.children,function(p,k){p.classList.toggle('on',PIPS[n].indexOf(k)>-1)})}
+ face(5);
+ var STARTED={};
+ function showGame(n){[].forEach.call(document.querySelectorAll('.fn .gm'),function(g){g.classList.toggle('on',+g.getAttribute('data-g')===n)});
+  E('fnBack').style.display='block'; if(!STARTED[n]){STARTED[n]=1;INIT[n]();} else if(RESTART[n])RESTART[n]();}
+ function roll(){ if(rolling)return; rolling=true; var n=1+rnd(6), t=0;
+  die.classList.remove('roll'); void die.offsetWidth; die.classList.add('roll');
+  var iv=setInterval(function(){face(1+rnd(6)); if(++t>9){clearInterval(iv);face(n);}},130);
+  setTimeout(function(){dz.classList.add('gone'); setTimeout(function(){dz.style.display='none'; showGame(n); rolling=false;},500);},2000);}
+ die.onclick=roll; E('dieBtn').onclick=roll;
+ E('fnRoll').onclick=function(){[].forEach.call(document.querySelectorAll('.fn .gm'),function(g){g.classList.remove('on')});
+  E('fnBack').style.display='none'; dz.style.display='flex'; void dz.offsetWidth; dz.classList.remove('gone'); setTimeout(roll,400);};
+ var INIT={}, RESTART={};
+ /* ---- 1 dress-up doll ---- */
+ INIT[1]=function(){
+  var SK=['#F7D2B6','#E0A97E','#B97A4C','#7A4A2A','#4E2E1A'];
+  var HAIR=[['#2b1a12','long'],['#5a3420','bob'],['#f2d27a','long'],['#ff6baf','buns'],['#1a1a1a','puffs'],['#8b4a2b','braids']];
+  var TOP=[['#ff4fa3','tee'],['#22C3B5','tank'],['#B892F0','sweater'],['#ffffff','zebra'],['#FFB36B','tee'],['#111111','tank']];
+  var BOT=[['#5b7bd5','jeans'],['#ff9cc8','skirt'],['#111111','skirt'],['#f5f0e6','pants'],['#22C3B5','shorts'],['#B892F0','skirt']];
+  var SHOE=[['#ff4fa3'],['#111111'],['#ffffff'],['#FFB36B'],['#22C3B5']];
+  var ACC=[['none'],['bow'],['sunnies'],['necklace'],['bag'],['tiara']];
+  var S={skin:0,hair:0,top:0,bottom:0,shoes:0,extra:0}, L={skin:SK,hair:HAIR,top:TOP,bottom:BOT,shoes:SHOE,extra:ACC};
+  function draw(){var sk=SK[S.skin],h=HAIR[S.hair],t=TOP[S.top],b=BOT[S.bottom],sh=SHOE[S.shoes][0],a=ACC[S.extra][0],o='';
+   if(h[1]==='long'||h[1]==='braids')o+='<path d="M70 45 Q100 10 130 45 L138 130 Q100 140 62 130 Z" fill="'+h[0]+'"/>';
+   if(h[1]==='braids')o+='<rect x="62" y="100" width="10" height="60" rx="5" fill="'+h[0]+'"/><rect x="128" y="100" width="10" height="60" rx="5" fill="'+h[0]+'"/>';
+   o+='<rect x="92" y="72" width="16" height="16" fill="'+sk+'"/>';
+   o+='<rect x="60" y="90" width="16" height="70" rx="8" fill="'+sk+'"/><rect x="124" y="90" width="16" height="70" rx="8" fill="'+sk+'"/>';
+   o+='<rect x="82" y="170" width="15" height="95" rx="7" fill="'+sk+'"/><rect x="103" y="170" width="15" height="95" rx="7" fill="'+sk+'"/>';
+   var tf=t[1]==='zebra'?'url(#zeb)':t[0];
+   if(t[1]==='sweater')o+='<path d="M72 86 H128 L142 150 H126 L122 120 V178 H78 V120 L74 150 H58 Z" fill="'+tf+'"/>';
+   else if(t[1]==='tank')o+='<path d="M80 86 H120 L124 178 H76 Z" fill="'+tf+'"/>';
+   else o+='<path d="M74 86 H126 L138 110 L124 116 L122 178 H78 L76 116 L62 110 Z" fill="'+tf+'" stroke="#333" stroke-width="1"/>';
+   if(b[1]==='skirt')o+='<path d="M78 170 H122 L136 215 H64 Z" fill="'+b[0]+'"/>';
+   else if(b[1]==='shorts')o+='<path d="M78 170 H122 L124 205 H102 L100 190 L98 205 H76 Z" fill="'+b[0]+'"/>';
+   else o+='<path d="M78 170 H122 L122 262 H103 L100 200 L97 262 H78 Z" fill="'+b[0]+'"/>';
+   o+='<ellipse cx="89" cy="268" rx="13" ry="7" fill="'+sh+'" stroke="#333"/><ellipse cx="111" cy="268" rx="13" ry="7" fill="'+sh+'" stroke="#333"/>';
+   o+='<circle cx="100" cy="52" r="28" fill="'+sk+'"/><circle cx="90" cy="52" r="3" fill="#333"/><circle cx="110" cy="52" r="3" fill="#333"/>';
+   o+='<path d="M92 63 Q100 70 108 63" stroke="#c0266f" stroke-width="2.5" fill="none"/><circle cx="84" cy="60" r="4" fill="#ff9cc8" opacity=".6"/><circle cx="116" cy="60" r="4" fill="#ff9cc8" opacity=".6"/>';
+   if(h[1]==='bob'||h[1]==='long'||h[1]==='braids')o+='<path d="M72 50 Q75 18 100 20 Q125 18 128 50 Q115 34 100 36 Q85 34 72 50 Z" fill="'+h[0]+'"/>';
+   if(h[1]==='bob')o+='<path d="M72 50 Q68 75 80 82 L78 52 Z M128 50 Q132 75 120 82 L122 52 Z" fill="'+h[0]+'"/>';
+   if(h[1]==='buns')o+='<circle cx="76" cy="26" r="14" fill="'+h[0]+'"/><circle cx="124" cy="26" r="14" fill="'+h[0]+'"/><path d="M72 50 Q75 22 100 24 Q125 22 128 50 Q112 36 100 38 Q88 36 72 50 Z" fill="'+h[0]+'"/>';
+   if(h[1]==='puffs')o+='<circle cx="70" cy="36" r="16" fill="'+h[0]+'"/><circle cx="130" cy="36" r="16" fill="'+h[0]+'"/><path d="M74 48 Q76 24 100 25 Q124 24 126 48 Q112 36 100 37 Q88 36 74 48 Z" fill="'+h[0]+'"/>';
+   if(a==='bow')o+='<path d="M100 26 L84 16 L84 36 Z M100 26 L116 16 L116 36 Z" fill="#ff4fa3"/><circle cx="100" cy="26" r="4" fill="#d6337f"/>';
+   if(a==='sunnies')o+='<rect x="80" y="45" width="17" height="12" rx="5" fill="#111"/><rect x="103" y="45" width="17" height="12" rx="5" fill="#111"/><rect x="96" y="49" width="8" height="2" fill="#111"/>';
+   if(a==='necklace')o+='<path d="M86 88 Q100 104 114 88" stroke="#FFD200" stroke-width="3" fill="none"/><circle cx="100" cy="99" r="4" fill="#ff4fa3"/>';
+   if(a==='bag')o+='<path d="M136 140 Q146 120 156 140" stroke="#d6337f" stroke-width="3" fill="none"/><rect x="132" y="140" width="28" height="22" rx="5" fill="#ff9cc8" stroke="#d6337f" stroke-width="2"/>';
+   if(a==='tiara')o+='<path d="M80 28 L86 14 L93 26 L100 10 L107 26 L114 14 L120 28 Z" fill="#FFD200" stroke="#E0A800"/>';
+   E('doll').innerHTML='<defs><pattern id="zeb" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="12" height="12" fill="#fff"/><rect width="5" height="12" fill="#111"/></pattern></defs>'+o;}
+  var c='';['hair','top','bottom','shoes','extra','skin'].forEach(function(k){c+='<button type="button" data-k="'+k+'" data-d="-1">&#9664;</button><span>'+k+'</span><button type="button" data-k="'+k+'" data-d="1">&#9654;</button>';});
+  E('dlCtrl').innerHTML=c;
+  E('dlCtrl').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');S[k]=(S[k]+(+b.getAttribute('data-d'))+L[k].length)%L[k].length;draw();};
+  E('dlRand').onclick=function(){for(var k in S)S[k]=rnd(L[k].length);draw();};
+  E('dlRand').onclick();};
+ /* ---- 2 fortune cookie ---- */
+ INIT[2]=function(){
+  var CR=[['M130 50 L120 75 L132 92','M130 50 L140 72'],['M120 75 L105 82','M140 72 L155 85'],['M132 92 L125 115 L134 132','M155 85 L170 100'],['M105 82 L88 95','M134 132 L140 140']];
+  var taps=0, ck=E('ck');
+  function reset(){taps=0;ck.classList.remove('open');E('crL').innerHTML='';E('crR').innerHTML='';E('ckFortune').textContent='';E('ckAgain').style.display='none';E('ckMsg').textContent='tap the cookie to crack it open (4 taps)';}
+  ck.onclick=function(){ if(taps>=4)return; ck.classList.remove('shake'); void ck.offsetWidth; ck.classList.add('shake');
+   var c=CR[taps]; E('crL').innerHTML+='<path d="'+c[0]+'"/>'; E('crR').innerHTML+='<path d="'+c[1]+'"/>'; taps++;
+   if(taps<4){E('ckMsg').textContent=(4-taps)+' more tap'+(4-taps>1?'s':'')+'...';return;}
+   var f=FORTUNES[rnd(FORTUNES.length)]; E('ckText').textContent=f; E('ckMsg').textContent='it opened! '+H;
+   setTimeout(function(){ck.classList.add('open');},150);
+   setTimeout(function(){E('ckFortune').textContent=f;E('ckAgain').style.display='inline-block';},1800);};
+  E('ckAgain').onclick=reset; RESTART[2]=reset; reset();};
+ /* ---- 3 bowling ---- */
+ INIT[3]=function(){
+  var cv=E('bw'), x=cv.getContext('2d'), W=170, Hh=240, pins, ball=null, rolls=0, aim=0, adir=1, raf;
+  function setPins(){pins=[];var rows=[[85],[77,93],[69,85,101],[61,77,93,109]];rows.forEach(function(r,i){r.forEach(function(px){pins.push({x:px,y:79-i*13,up:true,vx:0,vy:0,r:0})})});rolls=0;E('bwMsg').textContent='click where you want to aim, the ball rolls there!';}
+  function px(c,a,b,w,h){x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),w,h);}
+  function draw(){x.fillStyle='#2b1530';x.fillRect(0,0,W,Hh);
+   px('#E8B87A',35,0,100,Hh); for(var i=0;i<6;i++)px('#D9A564',35+i*17,0,2,Hh);
+   px('#ff4fa3',33,0,2,Hh);px('#ff4fa3',135,0,2,Hh);
+   for(var k=0;k<7;k++)px('#ff9cc8',52+k*11,190,3,3);
+   pins.forEach(function(p){ if(p.up){px('#ffffff',p.x-3,p.y-6,6,12);px('#ff4fa3',p.x-3,p.y-2,6,2);px('#ffffff',p.x-2,p.y-9,4,3);}
+    else{x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle='#f0e0e8';x.fillRect(-6,-2,12,5);x.restore();}});
+   if(!ball){aim+=adir*1.2;if(aim>40||aim<-40)adir*=-1; px('#7B2CBF',85+aim-6,212,12,12);px('#B892F0',85+aim-3,214,4,4);
+    x.fillStyle='rgba(255,255,255,.5)';for(var d=0;d<5;d++)x.fillRect(85+aim-1,200-d*10,2,5);}
+   else{px('#7B2CBF',ball.x-6,ball.y-6,12,12);px('#B892F0',ball.x-3,ball.y-4,4,4);}}
+  function step(){ if(ball){ball.x+=ball.vx;ball.y+=ball.vy;
+    pins.forEach(function(p){ if(p.up&&Math.abs(p.x-ball.x)<9&&Math.abs(p.y-ball.y)<10){p.up=false;p.vx=(p.x-ball.x)*0.25+(Math.random()-.5);p.vy=-1.5-Math.random();}});
+    pins.forEach(function(q){ if(!q.up&&(q.vx||q.vy)) pins.forEach(function(p){ if(p.up&&Math.abs(p.x-q.x)<8&&Math.abs(p.y-q.y)<9&&Math.random()<.6){p.up=false;p.vx=q.vx*.8+(Math.random()-.5);p.vy=q.vy*.8;}});});
+    if(ball.y<-10||ball.x<30||ball.x>140){ball=null;rolls++;finish();}}
+   pins.forEach(function(p){if(!p.up){p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy*=.93;p.r+=p.vx*.1;if(Math.abs(p.vx)<.05)p.vx=0;if(Math.abs(p.vy)<.05)p.vy=0;}});
+   draw(); raf=requestAnimationFrame(step);}
+  function finish(){var down=pins.filter(function(p){return !p.up}).length;
+   E('bwMsg').textContent= down===10?(rolls===1?'STRIKE!!! you win '+H:'SPARE! you win '+H):(rolls>=2?'you knocked down '+down+'! hit "set up pins" to play again':down+' down! roll again for the spare');}
+  cv.onclick=function(e){ if(ball)return; if(rolls>=2||pins.every(function(p){return !p.up}))setPins();
+   var r=cv.getBoundingClientRect(), tx=(e.clientX-r.left)*W/r.width, ty=(e.clientY-r.top)*Hh/r.height, sx=85+aim, sy=218, d=Math.hypot(tx-sx,ty-sy)||1;
+   ball={x:sx,y:sy,vx:(tx-sx)/d*3.2,vy:(ty-sy)/d*3.2}; if(ball.vy>-1)ball.vy=-1;};
+  E('bwReset').onclick=setPins; setPins(); step();};
+ /* ---- 4 virtual pet ---- */
+ INIT[4]=function(){
+  var PETS=[[0x1F436,'puppy'],[0x1F431,'kitty'],[0x1F430,'bunny'],[0x1F439,'hamster'],[0x1F98A,'fox'],[0x1F43C,'panda'],[0x1F984,'unicorn'],[0x1F427,'penguin']];
+  var NAMES=['mochi','bean','peaches','boba','cookie','lulu','pixie','sprinkles','bubbles','cupcake'];
+  var pet=E('ptPet'), yard=E('ptYard'), hap=40, tm, cur=-1;
+  function setHap(v){hap=Math.max(0,Math.min(100,v));E('ptHap').style.width=hap+'%';}
+  function wander(){var w=yard.clientWidth-80, nx=rnd(Math.max(40,w)), ny=100+rnd(130), ox=parseFloat(pet.style.left)||0;
+   pet.classList.toggle('flip',nx<ox); pet.style.left=nx+'px'; pet.style.top=ny+'px'; setHap(hap-2);}
+  function heart(px,py){var h=document.createElement('div');h.className='pt-heart';h.textContent=String.fromCharCode(9829);h.style.left=px+'px';h.style.top=py+'px';yard.appendChild(h);setTimeout(function(){h.remove()},1300);}
+  function newPet(){var k; do{k=rnd(PETS.length)}while(k===cur&&PETS.length>1); cur=k; var nm=NAMES[rnd(NAMES.length)];
+   E('ptBod').textContent=ch(PETS[k][0]); E('ptName').textContent='meet '+nm+' the '+PETS[k][1]+'!'; E('ptMsg').textContent='click '+nm+' to pet them!'; setHap(40);
+   pet.style.left='40%';pet.style.top='120px';}
+  pet.onclick=function(e){var r=yard.getBoundingClientRect();for(var i=0;i<3;i++)setTimeout(function(){heart(e.clientX-r.left-10+rnd(30)-15,e.clientY-r.top-20)},i*150);
+   setHap(hap+8); E('ptMsg').textContent=hap>=100?'they love you so much! '+H:'aww, they liked that!';};
+  E('ptFeed').onclick=function(){setHap(hap+15);E('ptMsg').textContent='nom nom nom!';var r=pet.getBoundingClientRect(),y=yard.getBoundingClientRect();heart(r.left-y.left+30,r.top-y.top);};
+  E('ptNew').onclick=newPet; newPet(); clearInterval(tm); tm=setInterval(wander,2200); setTimeout(wander,300);};
+ /* ---- 5 tic-tac-toe ---- */
+ INIT[5]=function(){
+  var b, over, L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]], t=E('tt');
+  function win(s){for(var i=0;i<8;i++){var l=L[i];if(b[l[0]]===s&&b[l[1]]===s&&b[l[2]]===s)return l;}return null;}
+  function draw(w){t.innerHTML=b.map(function(v,i){return '<button type="button" data-i="'+i+'" class="'+(v==='O'?'o':'')+(w&&w.indexOf(i)>-1?' win':'')+'">'+(v||'')+'</button>';}).join('');}
+  function free(){var f=[];b.forEach(function(v,i){if(!v)f.push(i)});return f;}
+  function cpu(){var f=free(),m=null;
+   ['O','X'].forEach(function(s){ if(m!==null)return; f.forEach(function(i){ if(m!==null)return; b[i]=s; if(win(s))m=i; b[i]='';});});
+   if(m===null&&!b[4])m=4; if(m===null)m=f[rnd(f.length)]; b[m]='O';}
+  function check(){var w=win('X')||win('O'); if(w){over=true;draw(w);E('ttMsg').textContent=b[w[0]]==='X'?'you win!!! '+H:'the computer wins this time!';return true;}
+   if(!free().length){over=true;draw();E('ttMsg').textContent="it's a tie!";return true;} return false;}
+  function start(random){b=['','','','','','','','',''];over=false;
+   if(random){var n=1+rnd(2);for(var k=0;k<n;k++){var f=free();b[f[rnd(f.length)]]='X';f=free();b[f[rnd(f.length)]]='O';}
+    if(win('X')||win('O'))return start(true); E('ttMsg').textContent='random game! you are X, your move';}
+   else if(rnd(2)){cpu();E('ttMsg').textContent='computer went first. your move (X)';} else E('ttMsg').textContent='you go first! you are X';
+   draw();}
+  t.onclick=function(e){var c=e.target.closest('button');if(!c||over)return;var i=+c.getAttribute('data-i');if(b[i])return;b[i]='X';draw();if(check())return;
+   setTimeout(function(){cpu();draw();check();},300);};
+  E('ttNew').onclick=function(){start(false)}; E('ttRand').onclick=function(){start(true)}; start(false);};
+ /* ---- 6 find it ---- */
+ INIT[6]=function(){
+  var bd=E('fiBoard'), target, found=0, t0;
+  function deal(){var n=45, items=[], tk=rnd(FIND_ITEMS.length); target=FIND_ITEMS[tk]; bd.innerHTML='';
+   var others=FIND_ITEMS.filter(function(_,k){return k!==tk}), w=bd.clientWidth||600, h=bd.clientHeight||340;
+   for(var i=0;i<n;i++){var it=i===0?target:others[rnd(others.length)], s=document.createElement('span');
+    s.textContent=ch(it[0]); s.style.left=rnd(w-44)+'px'; s.style.top=rnd(h-44)+'px'; s.style.zIndex=i===0?60:rnd(50);
+    s.style.transform='rotate('+(rnd(60)-30)+'deg)'; if(i===0)s.setAttribute('data-t','1'); bd.appendChild(s);}
+   E('fiTarget').innerHTML='find the '+target[1]+': <b>'+ch(target[0])+'</b>'; E('fiMsg').textContent='found: '+found; t0=Date.now();}
+  bd.onclick=function(e){var s=e.target.closest('span');if(!s)return;
+   if(s.getAttribute('data-t')){s.classList.add('hit');found++;var sec=((Date.now()-t0)/1000).toFixed(1);
+    E('fiMsg').textContent='yay! found in '+sec+'s '+H+' (found: '+found+')';setTimeout(deal,900);}
+   else{E('fiMsg').textContent='nope, keep looking!';}};
+  E('fiNew').onclick=deal; RESTART[6]=deal; deal();};
+})();
+</script>
