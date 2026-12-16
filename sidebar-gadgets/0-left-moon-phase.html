@@ -1,0 +1,67 @@
+<!-- =====================================================================
+  issa's blog: 0-left-moon-phase.html
+  ---------------------------------------------------------------------
+  WHERE THIS LIVES IN BLOGGER:  Layout > left sidebar > "moon tonight ♡" (HTML/JavaScript gadget, id HTML10, top of the left side)
+  WHAT IT DOES:  Tonight's moon phase, worked out from the date with no outside service. Shows the phase name, how much is lit and days until the full moon. Click the moon to see the next 7 nights.
+  HOW TO EDIT:  Change the colors in the .mn style lines at the top.
+  HOW THIS FILE IS BUILT (top to bottom):
+    • <script> with a list (var ... = [ ]) = YOUR CONTENT. Usually the only part you edit.
+    • <style> ... </style>  = how it LOOKS (colors, sizes, fonts).
+    • <div> ... </div>      = the LAYOUT (the boxes that hold everything).
+    • <script> at the end    = what it DOES (fills in your list, handles clicks).
+  To update the blog: copy this whole file and paste it over the old code in Blogger.
+  ===================================================================== -->
+<!-- MOON PHASE: shows tonight's moon, worked out from the date (no outside service).
+ Click the moon to peek at the next 7 nights. -->
+<!-- ---------- LOOK: styling for this widget/page ---------- -->
+<style>
+.mn{text-align:center;font-family:'Sunshiney',cursive;color:#4a2a3a;background:radial-gradient(circle at 50% 35%,#3b1d4a,#170b22);border:3px solid #ff9cc8;border-radius:16px;padding:12px 8px 10px;position:relative;overflow:hidden}
+.mn .st{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:mnTw 2.4s infinite alternate}
+@keyframes mnTw{from{opacity:.2}to{opacity:1}}
+.mn svg{width:150px;height:150px;cursor:pointer;filter:drop-shadow(0 0 14px rgba(255,220,240,.65));position:relative}
+.mn .nm{font:700 20px 'Unkempt',cursive;color:#ffd1e8;margin-top:6px;position:relative}
+.mn .sub{font-size:14px;color:#ffe9f4;position:relative}
+.mn .wk{display:none;justify-content:center;gap:4px;margin-top:8px;position:relative}
+.mn.open .wk{display:flex}
+.mn .wk div{font-size:11px;color:#ffe9f4;width:30px}
+.mn .wk svg{width:26px;height:26px;cursor:default;filter:none}
+</style>
+<!-- ---------- LAYOUT: the boxes on the page ---------- -->
+<div class="mn" id="mnBox">
+ <svg id="mnBig" viewBox="0 0 100 100"></svg>
+ <div class="nm" id="mnName"></div>
+ <div class="sub" id="mnSub"></div>
+ <div class="wk" id="mnWeek"></div>
+</div>
+<!-- ---------- BEHAVIOR: makes it work (fills in your list, handles clicks) ---------- -->
+<script>
+(function(){
+ var SYN=29.530588853, REF=Date.UTC(2000,0,6,18,14)/86400000;
+ function age(d){var a=(d.getTime()/86400000-REF)%SYN; return a<0?a+SYN:a;}
+ function name(a){var n=['new moon','waxing crescent','first quarter','waxing gibbous','full moon','waning gibbous','last quarter','waning crescent'];return n[Math.floor((a/SYN)*8+0.5)%8];}
+ function draw(a){
+  var f=a/SYN, lit=(1-Math.cos(2*Math.PI*f))/2, r=45, rx=Math.abs(1-2*lit)*r;
+  var waxing=f<0.5, s1=waxing?1:0, s2=(lit>0.5)?(waxing?1:0):(waxing?0:1);
+  var p='<defs><radialGradient id="mg'+Math.round(a*100)+'" cx="40%" cy="40%"><stop offset="0" stop-color="#fff8fc"/><stop offset="1" stop-color="#ffc6e1"/></radialGradient></defs>';
+  p+='<circle cx="50" cy="50" r="45" fill="#2a1436" stroke="#5a2f6b" stroke-width="1"/>';
+  if(lit>0.01){
+   var g='url(#mg'+Math.round(a*100)+')';
+   if(lit>0.99) p+='<circle cx="50" cy="50" r="45" fill="'+g+'"/>';
+   else p+='<path d="M50 5 A45 45 0 0 '+s1+' 50 95 A'+rx+' 45 0 0 '+s2+' 50 5Z" fill="'+g+'"/>';
+  }
+  return p;
+ }
+ var box=document.getElementById('mnBox');
+ for(var i=0;i<18;i++){var st=document.createElement('span');st.className='st';st.style.left=(Math.random()*100)+'%';st.style.top=(Math.random()*100)+'%';st.style.animationDelay=(Math.random()*2.4)+'s';box.appendChild(st);}
+ var now=new Date(), a=age(now);
+ document.getElementById('mnBig').innerHTML=draw(a);
+ document.getElementById('mnName').textContent=name(a);
+ var lit=Math.round((1-Math.cos(2*Math.PI*a/SYN))/2*100);
+ var toFull=(SYN/2-a+SYN)%SYN;
+ document.getElementById('mnSub').textContent=lit+'% lit, '+(toFull<1?'full moon tonight!':'full moon in '+Math.round(toFull)+' days');
+ var days=['su','mo','tu','we','th','fr','sa'], w='';
+ for(var k=1;k<=7;k++){var d=new Date(now.getTime()+k*86400000);w+='<div><svg viewBox="0 0 100 100">'+draw(age(d))+'</svg><br>'+days[d.getDay()]+'</div>';}
+ document.getElementById('mnWeek').innerHTML=w;
+ document.getElementById('mnBig').onclick=function(){box.classList.toggle('open');};
+})();
+</script>
